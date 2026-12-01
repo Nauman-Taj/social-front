@@ -31,7 +31,7 @@ function normalizeQuery(rawQuery: string | string[] | undefined): string {
 export default function ExplorePage({ searchParams }: ExplorePageProps) {
   return (
     <div className="space-y-6">
-      <header>
+      <header className="hidden md:block">
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Explore
         </h1>
@@ -74,6 +74,7 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
         id="explore-search"
         defaultValue={query}
         placeholder="Search people, posts, topics"
+        className="hidden md:block"
       />
 
       <section aria-label="Trending topics">
@@ -143,7 +144,7 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
 function ExploreFallback() {
   return (
     <div aria-busy="true" aria-label="Loading explore">
-      <Skeleton className="h-10 w-full rounded-full" />
+      <Skeleton className="hidden h-10 w-full rounded-full md:block" />
       <div className="mt-6 flex flex-wrap gap-2">
         {Array.from({ length: 4 }).map((_, index) => (
           <Skeleton key={index} className="h-9 w-24 rounded-full" />

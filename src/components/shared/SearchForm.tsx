@@ -6,6 +6,7 @@ interface SearchFormProps {
   defaultValue?: string;
   placeholder?: string;
   className?: string;
+  autoFocus?: boolean;
 }
 
 export function SearchForm({
@@ -13,6 +14,7 @@ export function SearchForm({
   defaultValue = "",
   placeholder = "Search people, posts, topics",
   className,
+  autoFocus = false,
 }: SearchFormProps) {
   return (
     <form action="/explore" role="search" className={cn("relative", className)}>
@@ -30,6 +32,7 @@ export function SearchForm({
         defaultValue={defaultValue}
         placeholder={placeholder}
         autoComplete="off"
+        autoFocus={autoFocus}
         className="h-10 w-full rounded-full border border-line bg-app pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-primary focus:bg-card focus:outline-none focus:ring-2 focus:ring-primary/20"
       />
     </form>

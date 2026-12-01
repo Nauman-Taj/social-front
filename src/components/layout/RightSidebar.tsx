@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SearchForm } from "@/components/shared/SearchForm";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
@@ -9,7 +10,14 @@ import { trendingTopics } from "@/data/topics";
 import { useState } from "react";
 
 export function RightSidebar() {
+  const pathname = usePathname();
   const [following, setFollowing] = useState<Record<string, boolean>>({});
+  const viewedUsername = pathname.startsWith("/u/")
+    ? pathname.slice(3).toLowerCase()
+    : null;
+  const discoverableUsers = suggestedUsers.filter(
+    (user) => user.username.toLowerCase() !== viewedUsername,
+  );
 
   function toggleFollow(username: string) {
     setFollowing((current) => ({
@@ -50,17 +58,24 @@ export function RightSidebar() {
             People to discover
           </h2>
           <ul className="mt-3 space-y-3">
-            {suggestedUsers.map((user) => (
+            {discoverableUsers.map((user) => (
               <li key={user.id} className="flex items-center gap-3 px-1">
-                <Avatar name={user.name} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-ink">
-                    {user.name}
-                  </p>
-                  <p className="truncate text-xs text-muted">
-                    @{user.username}
-                  </p>
-                </div>
+                <Link
+                  href={`/u/${user.username}`}
+                  className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                >
+                  <span aria-hidden="true">
+                    <Avatar name={user.name} size="sm" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-primary-hover">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-xs text-muted">
+                      @{user.username}
+                    </p>
+                  </div>
+                </Link>
                 <FollowButton
                   name={user.name}
                   following={Boolean(following[user.username])}

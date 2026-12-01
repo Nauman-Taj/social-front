@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotificationsPage() {
   return (
     <div className="space-y-6">
-      <header>
+      <header className="hidden md:block">
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Notifications
         </h1>

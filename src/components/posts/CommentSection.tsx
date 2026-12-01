@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { Avatar } from "@/components/shared/Avatar";
 import { RelativeTime } from "@/components/shared/RelativeTime";
 import { currentUser } from "@/data/users";
+import { getUserByUsername } from "@/lib/users";
 import type { PostComment } from "@/types/post";
 
 interface CommentSectionProps {
@@ -34,21 +36,36 @@ export function CommentSection({
     <div>
       {comments.length > 0 ? (
         <ul className="space-y-3">
-          {comments.map((comment) => (
-            <li key={comment.id} className="flex items-start gap-2.5">
-              <Avatar name={comment.authorName} size="xs" />
-              <div className="min-w-0 flex-1">
-                <p className="whitespace-pre-line text-sm leading-5 text-ink">
-                  <span className="font-semibold">{comment.authorName}</span>{" "}
-                  {comment.text}
-                </p>
-                <RelativeTime
-                  isoDate={comment.createdAt}
-                  className="mt-0.5 block text-xs text-muted"
-                />
-              </div>
-            </li>
-          ))}
+          {comments.map((comment) => {
+            const author = getUserByUsername(comment.authorUsername);
+
+            return (
+              <li key={comment.id} className="flex items-start gap-2.5">
+                <Avatar name={comment.authorName} size="xs" />
+                <div className="min-w-0 flex-1">
+                  <p className="whitespace-pre-line text-sm leading-5 text-ink">
+                    <span className="font-semibold">
+                      {author ? (
+                        <Link
+                          href={`/u/${author.username}`}
+                          className="transition-colors hover:text-primary-hover hover:underline"
+                        >
+                          {comment.authorName}
+                        </Link>
+                      ) : (
+                        comment.authorName
+                      )}
+                    </span>{" "}
+                    {comment.text}
+                  </p>
+                  <RelativeTime
+                    isoDate={comment.createdAt}
+                    className="mt-0.5 block text-xs text-muted"
+                  />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="text-sm text-muted">Be the first to comment.</p>

@@ -47,7 +47,9 @@ export function Sidebar() {
           href="/profile"
           className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
-          <Avatar name={currentUser.name} size="sm" />
+          <span aria-hidden="true">
+            <Avatar name={currentUser.name} size="sm" />
+          </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium text-ink">
               {currentUser.name}

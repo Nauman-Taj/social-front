@@ -19,6 +19,7 @@ interface PostCardProps {
   following: boolean;
   onToggleFollow: () => void;
   priority?: boolean;
+  initialCommentsOpen?: boolean;
 }
 
 type ShareStatus = "idle" | "copied" | "error";
@@ -55,7 +56,14 @@ function AuthorCaption({ post }: { post: Post }) {
         !hasMedia && "text-[15px] leading-7",
       )}
     >
-      <span className="font-semibold">{post.author.username}</span>{" "}
+      <span className="font-semibold">
+        <Link
+          href={`/u/${post.author.username}`}
+          className="transition-colors hover:text-primary-hover hover:underline"
+        >
+          {post.author.username}
+        </Link>
+      </span>{" "}
       <CaptionText text={post.caption} />
     </p>
   );
@@ -66,11 +74,12 @@ export function PostCard({
   following,
   onToggleFollow,
   priority = false,
+  initialCommentsOpen = false,
 }: PostCardProps) {
   const [liked, setLiked] = useState(post.liked);
   const [likeCount, setLikeCount] = useState(post.likes);
   const [comments, setComments] = useState<PostComment[]>(post.comments);
-  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(initialCommentsOpen);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
   const shareTimer = useRef<number | null>(null);
 
@@ -105,7 +114,7 @@ export function PostCard({
   }
 
   async function handleShare() {
-    const url = `${window.location.origin}/#${post.id}`;
+    const url = `${window.location.origin}/post/${post.id}`;
     const copied = await copyToClipboard(url);
 
     setShareStatus(copied ? "copied" : "error");
@@ -129,16 +138,23 @@ export function PostCard({
       className="scroll-mt-20 overflow-hidden rounded-card border border-line bg-card shadow-card"
     >
       <header className="flex items-center gap-3 px-4 py-3.5">
-        <Avatar name={post.author.name} size="sm" />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-ink">
-            {post.author.name}
-          </p>
-          <p className="truncate text-xs text-muted">
-            {post.location ? `${post.location} · ` : null}
-            <RelativeTime isoDate={post.createdAt} />
-          </p>
-        </div>
+        <Link
+          href={`/u/${post.author.username}`}
+          className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+        >
+          <span aria-hidden="true">
+            <Avatar name={post.author.name} size="sm" />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-ink transition-colors group-hover:text-primary-hover">
+              {post.author.name}
+            </p>
+            <p className="truncate text-xs text-muted">
+              {post.location ? `${post.location} · ` : null}
+              <RelativeTime isoDate={post.createdAt} />
+            </p>
+          </div>
+        </Link>
         {isOwnPost ? null : (
           <FollowButton
             name={post.author.name}

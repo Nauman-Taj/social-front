@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
 import {
   useCallback,
@@ -122,7 +123,7 @@ export function StoryViewer({
       if (event.key === "Tab" && cardRef.current) {
         const focusable = Array.from(
           cardRef.current.querySelectorAll<HTMLElement>(
-            "button:not([disabled])",
+            'a[href], button:not([disabled])',
           ),
         );
 
@@ -163,7 +164,7 @@ export function StoryViewer({
       return;
     }
 
-    if ((event.target as Element).closest("button")) {
+    if ((event.target as Element).closest("button, a")) {
       return;
     }
 
@@ -352,19 +353,26 @@ export function StoryViewer({
             </div>
 
             <div className="mt-3 flex items-center gap-2.5">
-              <Avatar name={story.name} size="sm" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-white">
-                  {story.name}
-                </p>
-                <p className="truncate text-xs text-white/70">
-                  @{story.username} ·{" "}
-                  <RelativeTime
-                    isoDate={story.createdAt}
-                    className="text-white/70"
-                  />
-                </p>
-              </div>
+              <Link
+                href={`/u/${story.username}`}
+                className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              >
+                <span aria-hidden="true">
+                  <Avatar name={story.name} size="sm" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-white transition-colors group-hover:text-white/80">
+                    {story.name}
+                  </p>
+                  <p className="truncate text-xs text-white/70">
+                    @{story.username} ·{" "}
+                    <RelativeTime
+                      isoDate={story.createdAt}
+                      className="text-white/70"
+                    />
+                  </p>
+                </div>
+              </Link>
               <button
                 ref={closeRef}
                 type="button"

@@ -1,0 +1,76 @@
+"use client";
+
+import { MapPin } from "lucide-react";
+import { useState } from "react";
+import { Avatar } from "@/components/shared/Avatar";
+import { FollowButton } from "@/components/shared/FollowButton";
+import { currentUser } from "@/data/users";
+import type { User } from "@/types/user";
+
+interface ProfileHeaderProps {
+  user: User;
+  postsCount: number;
+}
+
+export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
+  const [following, setFollowing] = useState(false);
+  const isCurrentUser = user.id === currentUser.id;
+
+  const stats = [
+    { label: "Posts", value: String(postsCount) },
+    {
+      label: "Followers",
+      value: (user.followers + (following ? 1 : 0)).toLocaleString("en-US"),
+    },
+    { label: "Following", value: user.following.toLocaleString("en-US") },
+  ];
+
+  return (
+    <header className="rounded-card border border-line bg-card p-5 shadow-card sm:p-6">
+      <div className="flex items-start gap-4 sm:gap-5">
+        <Avatar name={user.name} size="lg" />
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="truncate text-xl font-semibold tracking-tight text-ink">
+                {user.name}
+              </h1>
+              <p className="truncate text-sm text-muted">@{user.username}</p>
+              {user.location ? (
+                <p className="mt-1 flex items-center gap-1 text-xs text-muted">
+                  <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{user.location}</span>
+                </p>
+              ) : null}
+            </div>
+
+            {isCurrentUser ? null : (
+              <FollowButton
+                name={user.name}
+                following={following}
+                onToggle={() => setFollowing((value) => !value)}
+                size="md"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+
+      {user.bio ? (
+        <p className="mt-4 text-sm leading-6 text-ink">{user.bio}</p>
+      ) : null}
+
+      <dl className="mt-5 grid grid-cols-3 divide-x divide-line rounded-xl bg-app py-3 text-center">
+        {stats.map((stat) => (
+          <div key={stat.label} className="px-2">
+            <dt className="text-xs text-muted">{stat.label}</dt>
+            <dd className="mt-0.5 text-base font-semibold text-ink">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </header>
+  );
+}
