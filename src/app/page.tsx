@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Feed } from "@/components/feed/Feed";
+import { InfiniteScroll } from "@/components/feed/InfiniteScroll";
 import { Stories } from "@/components/feed/Stories";
-import { posts } from "@/data/posts";
+import { getInitialFeedPage } from "@/lib/feed";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -18,7 +18,7 @@ export default function HomePage() {
       </header>
 
       <Stories />
-      <Feed posts={posts} />
+      <InfiniteScroll initialPage={getInitialFeedPage()} />
     </div>
   );
 }

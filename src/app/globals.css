@@ -88,6 +88,17 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Tailwind v4 preflight leaves buttons on the default arrow cursor. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   ::selection {
     background-color: var(--color-soft-teal);
     color: var(--color-primary-hover);

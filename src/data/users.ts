@@ -6,8 +6,8 @@ import type { User } from "@/types/user";
  */
 export const currentUser: User = {
   id: "user-current",
-  name: "Mariam Qureshi",
-  username: "mariam.qureshi",
+  name: "Saqib Shokat",
+  username: "saqib.shokat",
   bio: "Product designer in Karachi. Sea breeze, chai and too many notebooks.",
   location: "Karachi, Pakistan",
   followers: 1248,

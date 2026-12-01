@@ -131,7 +131,7 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
         ) : (
           <EmptyState
             icon={Search}
-            title="Search Ripple"
+            title="Search Scrollify"
             description="Try a place, creator or hashtag — for example Hunza, Karachi or Chai."
           />
         )}

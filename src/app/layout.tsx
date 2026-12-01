@@ -10,11 +10,27 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ripple — Share what moves you",
-    template: "%s · Ripple",
+    default: "Scrollify — Share what moves you",
+    template: "%s · Scrollify",
   },
   description:
-    "Ripple is a calm social feed for sharing photos, ideas and everyday moments.",
+    "Scrollify is a calm social feed for sharing photos, ideas and everyday moments.",
+  icons: {
+    icon: [
+      {
+        url: "/logos/scrollify-app-icon.png",
+        type: "image/png",
+        sizes: "512x512",
+      },
+    ],
+    apple: [
+      {
+        url: "/logos/scrollify-apple-touch.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {

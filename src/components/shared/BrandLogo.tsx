@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Waves } from "lucide-react";
+import { ScrollifyMark } from "@/components/shared/ScrollifyMark";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
@@ -15,14 +15,12 @@ export function BrandLogo({ showWordmark = true, className }: BrandLogoProps) {
         "inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
         className,
       )}
-      aria-label="Ripple home"
+      aria-label="Scrollify home"
     >
-      <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-white">
-        <Waves className="size-5" aria-hidden="true" />
-      </span>
+      <ScrollifyMark className="h-8 w-auto shrink-0" />
       {showWordmark ? (
-        <span className="text-lg font-semibold tracking-tight text-ink">
-          Ripple
+        <span className="text-xl font-semibold tracking-tight text-ink">
+          Scrollify
         </span>
       ) : null}
     </Link>
