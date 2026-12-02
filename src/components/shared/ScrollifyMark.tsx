@@ -15,6 +15,7 @@ export function ScrollifyMark({ className }: ScrollifyMarkProps) {
       alt=""
       width={523}
       height={615}
+      sizes="32px"
       className={className}
     />
   );

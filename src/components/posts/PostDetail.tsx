@@ -15,6 +15,7 @@ export function PostDetail({ post }: PostDetailProps) {
 
   return (
     <div className="space-y-4">
+      <h1 className="sr-only">Post by {post.author.name}</h1>
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"

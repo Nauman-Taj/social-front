@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, Pause, Play, X } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -51,7 +51,10 @@ export function StoryViewer({
     pointerId: number;
   } | null>(null);
   const draggingRef = useRef(false);
+  const deadlineRef = useRef<number | null>(null);
+  const pausedAtRef = useRef<number | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [paused, setPaused] = useState(false);
   const nextStory =
     activeIndex < stories.length - 1 ? stories[activeIndex + 1] : null;
 
@@ -84,21 +87,60 @@ export function StoryViewer({
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const appShell = document.getElementById("app-shell");
+
+    if (appShell) {
+      appShell.inert = true;
+    }
 
     return () => {
       document.body.style.overflow = previousOverflow;
+
+      if (appShell) {
+        appShell.inert = false;
+      }
     };
   }, []);
 
-  useEffect(() => {
-    if (!loaded) {
+  function togglePaused() {
+    const now = Date.now();
+
+    if (paused) {
+      if (deadlineRef.current !== null && pausedAtRef.current !== null) {
+        deadlineRef.current += now - pausedAtRef.current;
+      }
+
+      pausedAtRef.current = null;
+      setPaused(false);
       return;
     }
 
-    const timer = window.setTimeout(goNext, STORY_DURATION);
+    pausedAtRef.current = now;
+    setPaused(true);
+  }
+
+  useEffect(() => {
+    if (loaded) {
+      deadlineRef.current = Date.now() + STORY_DURATION;
+    }
+  }, [loaded]);
+
+  useEffect(() => {
+    if (!loaded || paused) {
+      return;
+    }
+
+    const deadline =
+      deadlineRef.current ?? Date.now() + STORY_DURATION;
+    deadlineRef.current = deadline;
+
+    const timer = window.setTimeout(
+      goNext,
+      Math.max(0, deadline - Date.now()),
+    );
 
     return () => window.clearTimeout(timer);
-  }, [loaded, goNext]);
+  }, [loaded, paused, goNext]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -346,7 +388,10 @@ export function StoryViewer({
                   <span
                     key={story.id}
                     className="story-progress block h-full bg-white"
-                    style={{ animationDuration: `${STORY_DURATION}ms` }}
+                    style={{
+                      animationDuration: `${STORY_DURATION}ms`,
+                      animationPlayState: paused ? "paused" : "running",
+                    }}
                   />
                 ) : null}
               </span>
@@ -373,6 +418,19 @@ export function StoryViewer({
                   </p>
                 </div>
               </Link>
+              <button
+                type="button"
+                onClick={togglePaused}
+                aria-label={paused ? "Play stories" : "Pause stories"}
+                aria-pressed={paused}
+                className="flex size-9 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              >
+                {paused ? (
+                  <Play className="size-4" aria-hidden="true" />
+                ) : (
+                  <Pause className="size-4" aria-hidden="true" />
+                )}
+              </button>
               <button
                 ref={closeRef}
                 type="button"

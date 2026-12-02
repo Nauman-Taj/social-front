@@ -6,5 +6,10 @@ export const metadata: Metadata = {
 };
 
 export default function NotificationsPage() {
-  return <NotificationsList />;
+  return (
+    <div>
+      <h1 className="sr-only">Notifications</h1>
+      <NotificationsList />
+    </div>
+  );
 }

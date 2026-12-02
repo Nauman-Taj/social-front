@@ -28,7 +28,9 @@ export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
   return (
     <header className="rounded-card border border-line bg-card p-5 shadow-card sm:p-6">
       <div className="flex items-start gap-4 sm:gap-5">
-        <Avatar name={user.name} size="lg" />
+        <span aria-hidden="true">
+          <Avatar name={user.name} size="lg" />
+        </span>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">

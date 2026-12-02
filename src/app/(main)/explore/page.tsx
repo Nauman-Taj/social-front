@@ -33,6 +33,7 @@ function normalizeQuery(rawQuery: string | string[] | undefined): string {
 export default function ExplorePage({ searchParams }: ExplorePageProps) {
   return (
     <div className="space-y-6">
+      <h1 className="sr-only">Explore</h1>
       <Suspense fallback={<ExploreFallback />}>
         <ExploreResults searchParams={searchParams} />
       </Suspense>

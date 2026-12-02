@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus, MapPin, X } from "lucide-react";
+import { ImagePlus, MapPin, TriangleAlert, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -206,7 +206,7 @@ export function CreatePost() {
             rows={4}
             placeholder="What are you sharing today?"
             aria-describedby="post-caption-hint"
-            className="w-full resize-y rounded-xl border border-line bg-app px-3.5 py-3 text-sm leading-6 text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20"
+            className="w-full resize-y rounded-xl border border-line bg-app px-3.5 py-3 text-sm leading-6 text-ink outline-none transition-colors placeholder:text-muted focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20"
           />
           <p
             id="post-caption-hint"
@@ -310,12 +310,19 @@ export function CreatePost() {
             onChange={(event) => setLocation(event.target.value)}
             maxLength={80}
             placeholder="Add a place"
-            className="h-11 w-full rounded-xl border border-line bg-app px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-xl border border-line bg-app px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20"
           />
         </div>
 
         {error ? (
-          <p role="alert" className="text-sm font-medium text-like">
+          <p
+            role="alert"
+            className="flex items-start gap-2 text-sm font-medium text-ink"
+          >
+            <TriangleAlert
+              className="mt-0.5 size-4 shrink-0 text-like"
+              aria-hidden="true"
+            />
             {error}
           </p>
         ) : null}

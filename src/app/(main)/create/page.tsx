@@ -6,5 +6,10 @@ export const metadata: Metadata = {
 };
 
 export default function CreatePostPage() {
-  return <CreatePost />;
+  return (
+    <div>
+      <h1 className="sr-only">Create post</h1>
+      <CreatePost />
+    </div>
+  );
 }

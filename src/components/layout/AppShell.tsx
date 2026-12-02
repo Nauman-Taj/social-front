@@ -12,7 +12,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <CreatedPostsProvider>
       <NotificationsProvider>
         <SidebarProvider>
-          <div className="min-h-dvh">
+          <div id="app-shell" className="min-h-dvh">
             <a
               href="#main-content"
               className="sr-only rounded-md bg-primary px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"

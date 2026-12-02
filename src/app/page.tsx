@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="space-y-5">
+      <h1 className="sr-only">Home</h1>
       <Stories />
       <InfiniteScroll initialPage={getInitialFeedPage()} />
     </div>

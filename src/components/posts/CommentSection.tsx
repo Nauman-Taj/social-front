@@ -41,7 +41,9 @@ export function CommentSection({
 
             return (
               <li key={comment.id} className="flex items-start gap-2.5">
-                <Avatar name={comment.authorName} size="xs" />
+                <span aria-hidden="true">
+                  <Avatar name={comment.authorName} size="xs" />
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className="whitespace-pre-line text-sm leading-5 text-ink">
                     <span className="font-semibold">
@@ -72,7 +74,9 @@ export function CommentSection({
       )}
 
       <form onSubmit={handleSubmit} className="mt-4 flex items-center gap-2.5">
-        <Avatar name={currentUser.name} size="xs" />
+        <span aria-hidden="true">
+          <Avatar name={currentUser.name} size="xs" />
+        </span>
         <label htmlFor={inputId} className="sr-only">
           Add a comment
         </label>

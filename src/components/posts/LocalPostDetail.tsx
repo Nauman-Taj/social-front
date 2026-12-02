@@ -21,21 +21,24 @@ export function LocalPostDetail({ id }: LocalPostDetailProps) {
 
   if (!post) {
     return (
-      <EmptyState
-        icon={FileQuestion}
-        title="Post not available"
-        description="This post was created in this browser session. Local demo posts reset when the page reloads."
-      >
-        <Link href="/create" className={buttonStyles({ size: "sm" })}>
-          Create a post
-        </Link>
-        <Link
-          href="/profile"
-          className={buttonStyles({ variant: "secondary", size: "sm" })}
+      <div>
+        <h1 className="sr-only">Post not available</h1>
+        <EmptyState
+          icon={FileQuestion}
+          title="Post not available"
+          description="This post was created in this browser session. Local demo posts reset when the page reloads."
         >
-          Your profile
-        </Link>
-      </EmptyState>
+          <Link href="/create" className={buttonStyles({ size: "sm" })}>
+            Create a post
+          </Link>
+          <Link
+            href="/profile"
+            className={buttonStyles({ variant: "secondary", size: "sm" })}
+          >
+            Your profile
+          </Link>
+        </EmptyState>
+      </div>
     );
   }
 

@@ -55,7 +55,7 @@ export function ProfilePosts({ user, posts }: ProfilePostsProps) {
                       <span className="line-clamp-5 text-left text-xs font-medium leading-5 text-primary">
                         {post.caption}
                       </span>
-                      <span className="text-left text-[10px] font-semibold uppercase tracking-wide text-primary/60">
+                      <span className="text-left text-[10px] font-semibold uppercase tracking-wide text-primary">
                         Text post
                       </span>
                     </span>

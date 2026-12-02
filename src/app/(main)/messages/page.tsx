@@ -8,10 +8,13 @@ export const metadata: Metadata = {
 
 export default function MessagesPage() {
   return (
-    <EmptyState
-      icon={MessageCircle}
-      title="No messages yet"
-      description="Conversations will appear here once messaging is available on your account."
-    />
+    <div>
+      <h1 className="sr-only">Messages</h1>
+      <EmptyState
+        icon={MessageCircle}
+        title="No messages yet"
+        description="Conversations will appear here once messaging is available on your account."
+      />
+    </div>
   );
 }
