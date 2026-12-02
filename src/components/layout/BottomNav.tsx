@@ -36,7 +36,10 @@ export function BottomNav() {
                   )}
                 >
                   <Icon
-                    className={cn("size-5", active && "stroke-[2.4]")}
+                    className={cn(
+                      item.href === "/create" ? "size-6" : "size-5",
+                      active && "stroke-[2.4]",
+                    )}
                     aria-hidden="true"
                   />
                 </span>

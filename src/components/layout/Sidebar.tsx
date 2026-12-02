@@ -79,7 +79,10 @@ export function Sidebar() {
                   )}
                 >
                   <span className="relative flex items-center justify-center">
-                    <Icon className="size-5" aria-hidden="true" />
+                    <Icon
+                      className={item.href === "/create" ? "size-6" : "size-5"}
+                      aria-hidden="true"
+                    />
                     {showUnread && collapsed ? (
                       <span
                         aria-hidden="true"
