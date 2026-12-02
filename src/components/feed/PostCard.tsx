@@ -182,11 +182,13 @@ export function PostCard({
             sizes="(max-width: 1024px) 100vw, 640px"
             className="h-auto w-full object-cover"
           />
-          <MediaCredit
-            credit={post.image.credit}
-            creditUrl={post.image.creditUrl}
-            className="absolute bottom-2 right-2"
-          />
+          {post.image.credit && post.image.creditUrl ? (
+            <MediaCredit
+              credit={post.image.credit}
+              creditUrl={post.image.creditUrl}
+              className="absolute bottom-2 right-2"
+            />
+          ) : null}
         </div>
       ) : (
         <div className="px-4 pt-2">

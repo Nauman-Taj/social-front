@@ -3,6 +3,7 @@
 import { Search, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef, useState, type KeyboardEvent } from "react";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { SearchForm } from "@/components/shared/SearchForm";
 
@@ -58,15 +59,18 @@ function MobileTopbarContent() {
         ) : (
           <>
             <BrandLogo />
-            <button
-              type="button"
-              ref={searchButtonRef}
-              onClick={openSearch}
-              aria-label="Search Scrollify"
-              className="ml-auto flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-app hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-            >
-              <Search className="size-5" aria-hidden="true" />
-            </button>
+            <div className="ml-auto flex items-center gap-1">
+              <NotificationBell />
+              <button
+                type="button"
+                ref={searchButtonRef}
+                onClick={openSearch}
+                aria-label="Search Scrollify"
+                className="flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-app hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                <Search className="size-5" aria-hidden="true" />
+              </button>
+            </div>
           </>
         )}
       </div>

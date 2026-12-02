@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isActiveRoute, mainNav } from "@/lib/navigation";
+import { bottomNav, isActiveRoute } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
 export function BottomNav() {
@@ -14,7 +14,7 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="grid grid-cols-5">
-        {mainNav.map((item) => {
+        {bottomNav.map((item) => {
           const active = isActiveRoute(pathname, item.href);
           const Icon = item.icon;
 

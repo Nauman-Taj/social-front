@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PostCardSkeleton } from "@/components/feed/PostCardSkeleton";
+import { LocalPostDetail } from "@/components/posts/LocalPostDetail";
 import { PostDetail } from "@/components/posts/PostDetail";
 import { Skeleton } from "@/components/shared/Skeleton";
 import { posts } from "@/data/posts";
@@ -22,7 +23,7 @@ export async function generateMetadata({
   const post = getPostById(id);
 
   if (!post) {
-    return { title: "Post not found" };
+    return { title: id.startsWith("local-") ? "Your post" : "Post not found" };
   }
 
   const caption = post.caption.replace(/\s+/g, " ").trim();
@@ -47,6 +48,10 @@ async function PostContent({ params }: PostPageProps) {
   const post = getPostById(id);
 
   if (!post) {
+    if (id.startsWith("local-")) {
+      return <LocalPostDetail id={id} />;
+    }
+
     notFound();
   }
 

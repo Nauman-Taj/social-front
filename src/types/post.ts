@@ -9,8 +9,8 @@ export interface PostImage {
   alt: string;
   width: number;
   height: number;
-  credit: string;
-  creditUrl: string;
+  credit?: string;
+  creditUrl?: string;
 }
 
 export interface PostVideo {
@@ -43,4 +43,9 @@ export interface Post {
   liked: boolean;
   shares: number;
   comments: PostComment[];
+}
+
+export interface PostPreview {
+  src: string;
+  alt: string;
 }

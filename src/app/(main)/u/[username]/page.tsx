@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ProfileHeader } from "@/components/profile/ProfileHeader";
-import { ProfilePosts } from "@/components/profile/ProfilePosts";
+import { ProfileView } from "@/components/profile/ProfileView";
 import { Skeleton } from "@/components/shared/Skeleton";
 import { getPostsByAuthor } from "@/lib/posts";
 import { allUsers, getUserByUsername } from "@/lib/users";
@@ -50,12 +49,7 @@ async function UserProfile({ params }: UserProfilePageProps) {
 
   const userPosts = getPostsByAuthor(user.username);
 
-  return (
-    <div className="space-y-6">
-      <ProfileHeader user={user} postsCount={userPosts.length} />
-      <ProfilePosts user={user} posts={userPosts} />
-    </div>
-  );
+  return <ProfileView user={user} posts={userPosts} />;
 }
 
 function ProfileFallback() {

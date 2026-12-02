@@ -33,15 +33,6 @@ function normalizeQuery(rawQuery: string | string[] | undefined): string {
 export default function ExplorePage({ searchParams }: ExplorePageProps) {
   return (
     <div className="space-y-6">
-      <header className="hidden md:block">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">
-          Explore
-        </h1>
-        <p className="mt-1 text-sm text-muted">
-          Find people, posts and topics worth a closer look.
-        </p>
-      </header>
-
       <Suspense fallback={<ExploreFallback />}>
         <ExploreResults searchParams={searchParams} />
       </Suspense>
