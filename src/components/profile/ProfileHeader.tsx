@@ -33,9 +33,9 @@ export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
         </span>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h1 className="truncate text-xl font-semibold tracking-tight text-ink">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+            <div className="min-w-0 flex-1 basis-32">
+              <h1 className="break-words text-lg font-semibold tracking-tight text-ink sm:text-xl">
                 {user.name}
               </h1>
               <p className="truncate text-sm text-muted">@{user.username}</p>
@@ -53,6 +53,7 @@ export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
                 following={following}
                 onToggle={() => setFollowing((value) => !value)}
                 size="md"
+                className="ml-auto"
               />
             )}
           </div>
@@ -61,6 +62,17 @@ export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
 
       {user.bio ? (
         <p className="mt-4 text-sm leading-6 text-ink">{user.bio}</p>
+      ) : null}
+
+      {user.status ? (
+        <p className="mt-3 flex w-fit max-w-full items-center gap-1.5 rounded-full bg-soft-teal px-2.5 py-1 text-xs font-medium text-primary">
+          <span
+            aria-hidden="true"
+            className="size-1.5 shrink-0 rounded-full bg-primary"
+          />
+          <span className="sr-only">Status: </span>
+          <span className="truncate">{user.status}</span>
+        </p>
       ) : null}
 
       <dl className="mt-5 grid grid-cols-3 divide-x divide-line rounded-xl bg-app py-3 text-center">

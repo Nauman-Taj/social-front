@@ -85,10 +85,6 @@ export function RightSidebar() {
             ))}
           </ul>
         </section>
-
-        <p className="px-2 text-xs leading-5 text-muted">
-          Scrollify is a calmer place to share photos, thoughts and everyday life.
-        </p>
       </div>
     </aside>
   );

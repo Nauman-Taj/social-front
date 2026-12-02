@@ -8,6 +8,21 @@ import type { AppNotification } from "@/types/notification";
 export const notifications: AppNotification[] = [
   {
     id: "notification-1",
+    type: "follow",
+    actor: { name: "Zara Sheikh", username: "zarasheikh" },
+    createdAt: "2026-12-01T20:55:00+05:00",
+    read: false,
+  },
+  {
+    id: "notification-2",
+    type: "like",
+    actor: { name: "Usman Tariq", username: "usmantariq" },
+    postId: "post-6",
+    createdAt: "2026-12-01T18:10:00+05:00",
+    read: false,
+  },
+  {
+    id: "notification-3",
     type: "like",
     actor: { name: "Hira Sattar", username: "hirasattar" },
     postId: "post-2",
@@ -15,28 +30,13 @@ export const notifications: AppNotification[] = [
     read: false,
   },
   {
-    id: "notification-2",
+    id: "notification-4",
     type: "comment",
     actor: { name: "Bilal Ahmed", username: "bilal.ahmed" },
     postId: "post-3",
     message:
       "That courtyard light is something else. You should see it on a winter morning.",
     createdAt: "2026-12-01T21:40:00+05:00",
-    read: false,
-  },
-  {
-    id: "notification-3",
-    type: "follow",
-    actor: { name: "Zara Sheikh", username: "zarasheikh" },
-    createdAt: "2026-12-01T20:55:00+05:00",
-    read: false,
-  },
-  {
-    id: "notification-4",
-    type: "like",
-    actor: { name: "Usman Tariq", username: "usmantariq" },
-    postId: "post-6",
-    createdAt: "2026-12-01T18:10:00+05:00",
     read: false,
   },
   {

@@ -2,7 +2,6 @@
 
 import { Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { MediaCredit } from "@/components/shared/MediaCredit";
 import { cn } from "@/lib/utils";
 import type { PostVideo } from "@/types/post";
 
@@ -141,13 +140,6 @@ export function VideoPlayer({ video, authorName, eager = false }: VideoPlayerPro
           <Play className="ml-0.5 size-6 fill-current" strokeWidth={0} />
         </span>
       </button>
-
-      <MediaCredit
-        credit={video.credit}
-        creditUrl={video.creditUrl}
-        className="absolute right-2 top-2 z-20"
-      />
-
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 z-20 h-1 bg-white/25"

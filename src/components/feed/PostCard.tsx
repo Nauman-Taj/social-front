@@ -8,7 +8,6 @@ import { PostActions } from "@/components/posts/PostActions";
 import { VideoPlayer } from "@/components/posts/VideoPlayer";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
-import { MediaCredit } from "@/components/shared/MediaCredit";
 import { RelativeTime } from "@/components/shared/RelativeTime";
 import { currentUser } from "@/data/users";
 import { cn, copyToClipboard } from "@/lib/utils";
@@ -182,13 +181,6 @@ export function PostCard({
             sizes="(max-width: 1024px) 100vw, 640px"
             className="h-auto w-full object-cover"
           />
-          {post.image.credit && post.image.creditUrl ? (
-            <MediaCredit
-              credit={post.image.credit}
-              creditUrl={post.image.creditUrl}
-              className="absolute bottom-2 right-2"
-            />
-          ) : null}
         </div>
       ) : (
         <div className="px-4 pt-2">
