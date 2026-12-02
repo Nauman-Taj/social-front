@@ -22,17 +22,24 @@ export function BottomNav() {
             <li key={item.href}>
               <Link
                 href={item.href}
+                aria-label={item.label}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium transition-colors",
+                  "flex h-14 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40",
                   active ? "text-primary" : "text-muted hover:text-ink",
                 )}
               >
-                <Icon
-                  className={cn("size-5", active && "stroke-[2.4]")}
-                  aria-hidden="true"
-                />
-                {item.label}
+                <span
+                  className={cn(
+                    "flex size-10 items-center justify-center rounded-xl transition-colors",
+                    active && "bg-soft-teal",
+                  )}
+                >
+                  <Icon
+                    className={cn("size-5", active && "stroke-[2.4]")}
+                    aria-hidden="true"
+                  />
+                </span>
               </Link>
             </li>
           );
