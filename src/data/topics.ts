@@ -6,7 +6,7 @@ export const trendingTopics = [
   "Hunza",
   "Karachi",
   "Chai",
-  "Monsoon",
+  "Islamabad",
   "Cricket",
   "Lahore",
 ];

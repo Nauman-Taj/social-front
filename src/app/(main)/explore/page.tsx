@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Search, SearchX } from "lucide-react";
 import { Feed } from "@/components/feed/Feed";
+import { PeopleResults } from "@/components/profile/PeopleResults";
 import { buttonStyles } from "@/components/shared/Button";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { SearchForm } from "@/components/shared/SearchForm";
 import { Skeleton } from "@/components/shared/Skeleton";
 import { posts } from "@/data/posts";
 import { trendingTopics } from "@/data/topics";
+import { allUsers } from "@/lib/users";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -68,6 +70,17 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
       )
     : [];
 
+  const peopleMatches = normalizedQuery
+    ? allUsers.filter((user) =>
+        [user.name, user.username, user.bio ?? "", user.location ?? ""]
+          .join(" ")
+          .toLowerCase()
+          .includes(normalizedQuery),
+      )
+    : [];
+
+  const hasResults = matches.length > 0 || peopleMatches.length > 0;
+
   return (
     <>
       <SearchForm
@@ -107,13 +120,61 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
 
       <section aria-label="Search results">
         {normalizedQuery ? (
-          matches.length > 0 ? (
-            <div className="space-y-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">
-                {matches.length} {matches.length === 1 ? "post" : "posts"} for
-                &ldquo;{query}&rdquo;
-              </h2>
-              <Feed posts={matches} />
+          hasResults ? (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm text-muted">
+                  Results for{" "}
+                  <span className="font-semibold text-ink">
+                    &ldquo;{query}&rdquo;
+                  </span>
+                </p>
+                <Link
+                  href="/explore"
+                  className="text-sm font-medium text-primary transition-colors hover:text-primary-hover hover:underline"
+                >
+                  Clear search
+                </Link>
+              </div>
+
+              {peopleMatches.length > 0 ? (
+                <section aria-labelledby="people-results-heading">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h2
+                      id="people-results-heading"
+                      className="text-xs font-semibold uppercase tracking-wide text-muted"
+                    >
+                      People
+                    </h2>
+                    <span className="text-xs text-muted">
+                      {peopleMatches.length}{" "}
+                      {peopleMatches.length === 1 ? "person" : "people"}
+                    </span>
+                  </div>
+                  <PeopleResults users={peopleMatches} />
+                </section>
+              ) : null}
+
+              {matches.length > 0 ? (
+                <section
+                  aria-labelledby="post-results-heading"
+                  className="space-y-3"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h2
+                      id="post-results-heading"
+                      className="text-xs font-semibold uppercase tracking-wide text-muted"
+                    >
+                      Posts
+                    </h2>
+                    <span className="text-xs text-muted">
+                      {matches.length}{" "}
+                      {matches.length === 1 ? "post" : "posts"}
+                    </span>
+                  </div>
+                  <Feed posts={matches} />
+                </section>
+              ) : null}
             </div>
           ) : (
             <EmptyState
