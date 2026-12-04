@@ -2,8 +2,8 @@ import type { Story } from "@/types/story";
 
 /**
  * Temporary local mock data.
- * Every creator uses a distinct credited image, and each story image also
- * appears in that creator's feed post or is credited in the project handoff.
+ * Every creator uses a distinct locally stored image, and each story image
+ * also appears in that creator's feed post where one exists.
  */
 export const stories: Story[] = [
   {
@@ -11,7 +11,7 @@ export const stories: Story[] = [
     name: "Bilal Ahmed",
     username: "bilal.ahmed",
     image: "/images/posts/lahore-mosque.jpg",
-    alt: "Badshahi Mosque at dusk",
+    alt: "Badshahi Mosque in Lahore",
     createdAt: "2026-11-30T08:10:00+05:00",
   },
   {
@@ -27,7 +27,7 @@ export const stories: Story[] = [
     name: "Hira Sattar",
     username: "hirasattar",
     image: "/images/posts/karachi-harbour-poster.jpg",
-    alt: "Blue fishing boats moored in Karachi's Kemari boat basin",
+    alt: "A traditional fishing boat with its crew on the water off Karachi",
     createdAt: "2026-11-30T09:40:00+05:00",
   },
   {
@@ -43,7 +43,7 @@ export const stories: Story[] = [
     name: "Mahnoor Ali",
     username: "mahnoor.ali",
     image: "/images/posts/shalimar-arches.jpg",
-    alt: "Arches at the Shalimar Gardens",
+    alt: "Arches reflected in the water at Shalimar Gardens",
     createdAt: "2026-11-30T11:50:00+05:00",
   },
   {
@@ -51,7 +51,7 @@ export const stories: Story[] = [
     name: "Hamza Yousaf",
     username: "hamzayousaf",
     image: "/images/posts/lahore-fort.jpg",
-    alt: "The mirrored hall inside Lahore Fort",
+    alt: "The Alamgiri Gate of Lahore Fort",
     createdAt: "2026-11-30T13:05:00+05:00",
   },
   {
@@ -59,7 +59,7 @@ export const stories: Story[] = [
     name: "Sana Baloch",
     username: "sanabaloch",
     image: "/images/posts/quetta-mountains.jpg",
-    alt: "The rugged brown mountains around Quetta under a cloudy sky",
+    alt: "Towering mountains under an overcast sky near Quetta",
     createdAt: "2026-11-30T14:20:00+05:00",
   },
   {
@@ -67,7 +67,7 @@ export const stories: Story[] = [
     name: "Daniyal Raza",
     username: "daniyal.raza",
     image: "/images/posts/rawalpindi-bazaar.jpg",
-    alt: "A busy Rawalpindi bazaar street with a fruit cart and old buildings",
+    alt: "An elderly man pulling a cart through a busy Rawalpindi market",
     createdAt: "2026-11-30T15:10:00+05:00",
   },
   {
@@ -75,7 +75,7 @@ export const stories: Story[] = [
     name: "Ayesha Siddiqui",
     username: "ayesha.siddiqui",
     image: "/images/posts/chai-lahore.jpg",
-    alt: "A white teapot and a cup of masala chai on a dark table",
+    alt: "A glass of masala chai with fresh ginger",
     createdAt: "2026-11-30T15:40:00+05:00",
   },
   {
@@ -83,7 +83,7 @@ export const stories: Story[] = [
     name: "Omar Farooq",
     username: "omar.farooq",
     image: "/images/posts/karachi-skyline.jpg",
-    alt: "Karachi's skyline seen across the sand at Clifton Beach",
+    alt: "Karachi's skyline above the coastline at Clifton",
     createdAt: "2026-11-30T16:05:00+05:00",
   },
   {
@@ -99,7 +99,7 @@ export const stories: Story[] = [
     name: "Nadeem Hussain",
     username: "nadeem.hussain",
     image: "/images/posts/ajrak-hyderabad.jpg",
-    alt: "Red, blue and cream block-printed ajrak cloth",
+    alt: "Colourful ajrak block-printed cloth drying outdoors",
     createdAt: "2026-11-30T17:00:00+05:00",
   },
   {
@@ -107,7 +107,7 @@ export const stories: Story[] = [
     name: "Taimoor Khan",
     username: "taimoor.khan",
     image: "/images/posts/hunza-altit-poster.jpg",
-    alt: "Autumn terraces and snow-capped peaks in the Hunza valley",
+    alt: "Terraced fields and high peaks in the Hunza valley",
     createdAt: "2026-11-30T17:25:00+05:00",
   },
   {
@@ -115,7 +115,7 @@ export const stories: Story[] = [
     name: "Rizwan Aslam",
     username: "rizwan.aslam",
     image: "/images/posts/samosa-faisalabad.jpg",
-    alt: "A tray piled high with golden-brown samosas",
+    alt: "Crispy samosas on a white plate with chutneys",
     createdAt: "2026-11-30T17:50:00+05:00",
   },
   {
@@ -123,7 +123,7 @@ export const stories: Story[] = [
     name: "Arham Qureshi",
     username: "arham.qureshi",
     image: "/images/posts/cricket-karachi.jpg",
-    alt: "Cricketers in white playing a Test match at University Oval",
+    alt: "Cricketers in action on the field during a match",
     createdAt: "2026-11-30T18:15:00+05:00",
   },
   {
@@ -131,7 +131,7 @@ export const stories: Story[] = [
     name: "Mehdi Raza",
     username: "mehdi.raza",
     image: "/images/posts/calligraphy-quill.jpg",
-    alt: "A feather quill and a bottle of black ink on handwritten paper",
+    alt: "A feather quill, an ink bottle and a pen on an open newspaper",
     createdAt: "2026-11-30T18:40:00+05:00",
   },
   {
@@ -147,7 +147,7 @@ export const stories: Story[] = [
     name: "Anum Shah",
     username: "anum.shah",
     image: "/images/posts/skardu-lake.jpg",
-    alt: "Autumn at Lower Kachura Lake near Skardu",
+    alt: "Autumn reflections at Shangrila Lake near Skardu",
     createdAt: "2026-11-30T19:30:00+05:00",
   },
   {
@@ -155,7 +155,7 @@ export const stories: Story[] = [
     name: "Faraz Iqbal",
     username: "faraz.iqbal",
     image: "/images/posts/gwadar-basin.jpg",
-    alt: "Fishing boats below the cliffs of Gwadar's fishing basin",
+    alt: "Rocky cliffs above the sea at Gwadar",
     createdAt: "2026-11-30T19:55:00+05:00",
   },
 ];

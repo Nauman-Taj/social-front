@@ -9,8 +9,6 @@ export interface PostImage {
   alt: string;
   width: number;
   height: number;
-  // credit?: string;
-  // creditUrl?: string;
 }
 
 export interface PostVideo {
@@ -19,8 +17,6 @@ export interface PostVideo {
   alt: string;
   width: number;
   height: number;
-  // credit: string;
-  // creditUrl: string;
 }
 
 export interface PostComment {

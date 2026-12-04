@@ -1,9 +1,9 @@
 "use client";
 
 import { MapPin } from "lucide-react";
-import { useState } from "react";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
+import { useFollow } from "@/components/shared/FollowProvider";
 import { currentUser } from "@/data/users";
 import type { User } from "@/types/user";
 
@@ -13,8 +13,9 @@ interface ProfileHeaderProps {
 }
 
 export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
-  const [following, setFollowing] = useState(false);
+  const { isFollowing: isFollowingUser, toggleFollow } = useFollow();
   const isCurrentUser = user.id === currentUser.id;
+  const following = isFollowingUser(user.username);
 
   const stats = [
     { label: "Posts", value: String(postsCount) },
@@ -51,7 +52,7 @@ export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
               <FollowButton
                 name={user.name}
                 following={following}
-                onToggle={() => setFollowing((value) => !value)}
+                onToggle={() => toggleFollow(user.username)}
                 size="md"
                 className="ml-auto"
               />

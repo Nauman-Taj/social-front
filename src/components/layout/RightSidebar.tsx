@@ -5,26 +5,19 @@ import { usePathname } from "next/navigation";
 import { SearchForm } from "@/components/shared/SearchForm";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
+import { useFollow } from "@/components/shared/FollowProvider";
 import { suggestedUsers } from "@/data/users";
 import { trendingTopics } from "@/data/topics";
-import { useState } from "react";
 
 export function RightSidebar() {
   const pathname = usePathname();
-  const [following, setFollowing] = useState<Record<string, boolean>>({});
+  const { isFollowing, toggleFollow } = useFollow();
   const viewedUsername = pathname.startsWith("/u/")
     ? pathname.slice(3).toLowerCase()
     : null;
   const discoverableUsers = suggestedUsers.filter(
     (user) => user.username.toLowerCase() !== viewedUsername,
   );
-
-  function toggleFollow(username: string) {
-    setFollowing((current) => ({
-      ...current,
-      [username]: !current[username],
-    }));
-  }
 
   return (
     <aside
@@ -78,7 +71,7 @@ export function RightSidebar() {
                 </Link>
                 <FollowButton
                   name={user.name}
-                  following={Boolean(following[user.username])}
+                  following={isFollowing(user.username)}
                   onToggle={() => toggleFollow(user.username)}
                 />
               </li>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { PostCard } from "@/components/feed/PostCard";
+import { useFollow } from "@/components/shared/FollowProvider";
 import type { Post } from "@/types/post";
 
 interface FeedProps {
@@ -9,14 +9,7 @@ interface FeedProps {
 }
 
 export function Feed({ posts }: FeedProps) {
-  const [following, setFollowing] = useState<Record<string, boolean>>({});
-
-  function toggleFollow(username: string) {
-    setFollowing((current) => ({
-      ...current,
-      [username]: !current[username],
-    }));
-  }
+  const { isFollowing, toggleFollow } = useFollow();
 
   return (
     <section aria-label="Feed" className="space-y-5">
@@ -25,7 +18,7 @@ export function Feed({ posts }: FeedProps) {
           key={post.id}
           post={post}
           priority={index === 0}
-          following={Boolean(following[post.author.username])}
+          following={isFollowing(post.author.username)}
           onToggleFollow={() => toggleFollow(post.author.username)}
         />
       ))}

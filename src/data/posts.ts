@@ -33,7 +33,7 @@ const [
  * Replace with an API-backed feed once the backend is approved.
  *
  * Video clips are six-second, silent motion clips generated locally from
- * unique credited stills; they are demo media, not original footage.
+ * unique locally stored stills; they are demo media, not original footage.
  */
 const demoPosts: Post[] = [
   {
@@ -44,7 +44,7 @@ const demoPosts: Post[] = [
     video: {
       src: "/videos/karachi-harbour.mp4",
       poster: "/images/posts/karachi-harbour-poster.jpg",
-      alt: "A slow pan across blue fishing boats moored in Karachi's Kemari boat basin, with the port clock tower behind them",
+      alt: "A colourful traditional fishing boat with its crew on the water off Karachi",
       width: 1280,
       height: 720,
     },
@@ -101,10 +101,10 @@ const demoPosts: Post[] = [
     id: "post-3",
     author: authorOf(bilal),
     caption:
-      "Badshahi Mosque after Maghrib. The courtyard was almost empty, which never happens on a Sunday. #Lahore #BadshahiMosque",
+      "Badshahi Mosque on a quiet Sunday. The courtyard was almost empty, which never happens. #Lahore #BadshahiMosque",
     image: {
       src: "/images/posts/lahore-mosque.jpg",
-      alt: "Badshahi Mosque in Lahore lit at dusk, its domes glowing above the marble courtyard",
+      alt: "Badshahi Mosque in Lahore, with its red sandstone walls, white domes and tall minarets",
       width: 1023,
       height: 681,
     },
@@ -210,7 +210,7 @@ const demoPosts: Post[] = [
     video: {
       src: "/videos/shalimar-pool.mp4",
       poster: "/images/posts/shalimar-pool-poster.jpg",
-      alt: "A slow pan across the still pool and white pavilions of the Shalimar Gardens in Lahore",
+      alt: "A slow pan across the reflecting pools and lush greenery of the Shalimar Gardens in Lahore",
       width: 1280,
       height: 720,
     },
@@ -233,10 +233,10 @@ const demoPosts: Post[] = [
     id: "post-8",
     author: authorOf(hamza),
     caption:
-      "The Palace of Mirrors. Every inch of this ceiling is doing something. #LahoreFort #Lahore",
+      "The Alamgiri Gate at the end of the afternoon. Everyone was leaving and the fort finally went quiet. #LahoreFort #Lahore",
     image: {
       src: "/images/posts/lahore-fort.jpg",
-      alt: "Sunlight falling across the mirrored tilework of the Palace of Mirrors inside Lahore Fort",
+      alt: "The Alamgiri Gate of Lahore Fort, with its massive arched entrance and Mughal stonework",
       width: 1024,
       height: 683,
     },
@@ -262,7 +262,7 @@ const demoPosts: Post[] = [
       "A weekend in Lahore, mostly spent looking up at arches. #Lahore #ShalimarGardens",
     image: {
       src: "/images/posts/shalimar-arches.jpg",
-      alt: "Warm evening light falling through a row of Mughal arches at the Shalimar Gardens in Lahore",
+      alt: "Ornate Mughal architecture and arches reflected in the still water at the Shalimar Gardens in Lahore",
       width: 1024,
       height: 768,
     },
@@ -308,7 +308,7 @@ const demoPosts: Post[] = [
       "The city looks almost calm from the beach. Then you turn around and the traffic reminds you where you are. Spent the afternoon measuring sightlines for the studio, mostly by walking backwards into people. #Karachi #Clifton",
     image: {
       src: "/images/posts/karachi-skyline.jpg",
-      alt: "Karachi's skyline seen across the sand at Clifton Beach, with the Dolmen City towers rising in the distance",
+      alt: "Karachi's skyline rising above the coastline at Clifton",
       width: 1280,
       height: 964,
     },
@@ -341,7 +341,7 @@ const demoPosts: Post[] = [
       "Winter chai, properly: loose leaves, a bruised cardamom pod, whole milk and just enough sugar to be rude about it. The trick is taking it off the heat before it boils over. #Chai #Lahore",
     image: {
       src: "/images/posts/chai-lahore.jpg",
-      alt: "A white teapot and a cup of masala chai on a dark table, with a glass of orange juice behind them",
+      alt: "A glass of masala chai with fresh ginger on a marble counter",
       width: 1024,
       height: 683,
     },
@@ -374,7 +374,7 @@ const demoPosts: Post[] = [
       "A morning of pattern hunting. Every repeat sits a little differently once the light moves across the cloth. Taking these back to the studio for the next set of blocks. #BlockPrint #Ajrak #Hyderabad",
     image: {
       src: "/images/posts/ajrak-hyderabad.jpg",
-      alt: "Red, blue and cream ajrak cloth covered in repeating block-printed floral and geometric patterns",
+      alt: "Colourful ajrak block-printed cloth drying outdoors",
       width: 1024,
       height: 768,
     },
@@ -408,7 +408,7 @@ const demoPosts: Post[] = [
     video: {
       src: "/videos/hunza-altit.mp4",
       poster: "/images/posts/hunza-altit-poster.jpg",
-      alt: "A slow push into the autumn terraces and snow-capped peaks of the Hunza valley",
+      alt: "A slow push into the terraced fields and high peaks of the Hunza valley",
       width: 1280,
       height: 720,
     },
@@ -474,7 +474,7 @@ const demoPosts: Post[] = [
       "Spent an hour trying to copy a geometry from the Lahore Fort ceiling into my notebook. The ink kept pooling in the same corners. Some patterns refuse to be rushed. #Calligraphy #LahoreFort",
     image: {
       src: "/images/posts/calligraphy-quill.jpg",
-      alt: "A white feather quill resting beside a glass bottle of black ink on handwritten paper",
+      alt: "A feather quill, a glass bottle of ink and a pen resting on an open newspaper",
       width: 1024,
       height: 780,
     },
@@ -508,7 +508,7 @@ const demoPosts: Post[] = [
     video: {
       src: "/videos/guitar-lahore.mp4",
       poster: "/images/posts/guitar-lahore-poster.jpg",
-      alt: "A slow push across the strings, soundhole and fretboard of an acoustic guitar",
+      alt: "A slow push across the strings and soundhole of an acoustic guitar",
       width: 1280,
       height: 720,
     },
@@ -541,7 +541,7 @@ const demoPosts: Post[] = [
       "A quick stop at home before heading back west. The mountains were doing that thing where they look closer than they are. Took the long way out of town just to keep them in the mirror. #Quetta #Balochistan",
     image: {
       src: "/images/posts/quetta-mountains.jpg",
-      alt: "The rugged brown mountains around Quetta under a wide, cloud-streaked sky",
+      alt: "Towering mountains under an overcast sky near Quetta",
       width: 1280,
       height: 960,
     },
@@ -555,7 +555,7 @@ const demoPosts: Post[] = [
         id: "comment-18-1",
         authorName: "Zara Sheikh",
         authorUsername: "zarasheikh",
-        text: "The glare is real.",
+        text: "The scale of those ridges is unreal.",
         createdAt: "2026-11-28T11:00:00+05:00",
       },
       {
@@ -574,7 +574,7 @@ const demoPosts: Post[] = [
       "The long road north, one switchback at a time. Stopped every twenty minutes because the light kept changing its mind. Shangrila in autumn is almost too much. #Skardu #GilgitBaltistan",
     image: {
       src: "/images/posts/skardu-lake.jpg",
-      alt: "Lower Kachura Lake near Skardu in autumn, with golden poplars, a small lakeside village and snow-capped mountains",
+      alt: "Autumn foliage and mountains reflected in the still water of Shangrila Lake near Skardu",
       width: 1280,
       height: 853,
     },
@@ -607,7 +607,7 @@ const demoPosts: Post[] = [
       "Faisalabad food tour, unscientific edition: two samosas, one plate of chana chaat, three cups of chai and a very serious argument about which corner shop fries the best pakora. #Faisalabad #StreetFood",
     image: {
       src: "/images/posts/samosa-faisalabad.jpg",
-      alt: "A tray piled high with golden-brown samosas",
+      alt: "Crispy samosas on a white plate with green and tamarind chutneys",
       width: 1024,
       height: 1024,
     },
@@ -664,14 +664,14 @@ const demoPosts: Post[] = [
     id: "post-22",
     author: authorOf(arham),
     caption:
-      "Test cricket is not slow. It is just honest about how long a good idea takes. Caught the last session at University Oval while covering the Pakistan tour, then wrote it up for the newsletter. #Cricket",
+      "Test cricket is not slow. It is just honest about how long a good idea takes. Caught a day of it in Karachi and wrote it up for the newsletter. #Cricket #Karachi",
     image: {
       src: "/images/posts/cricket-karachi.jpg",
-      alt: "Cricketers in white playing a Test match at University Oval in Dunedin",
+      alt: "Cricketers in action on the field during a match",
       width: 1280,
       height: 736,
     },
-    location: "Dunedin, New Zealand",
+    location: "Karachi, Pakistan",
     createdAt: "2026-11-26T20:30:00+05:00",
     likes: 918,
     liked: false,
@@ -697,10 +697,10 @@ const demoPosts: Post[] = [
     id: "post-23",
     author: authorOf(faraz),
     caption:
-      "Gwadar at six in the morning: diesel, salt, and a gull that has decided my roof is its roof. The boats come back heavier than they left. #Gwadar #Balochistan",
+      "Gwadar at golden hour: the cliffs hold the light long after the boats turn for home. Salt on the wind and a gull that has decided my roof is its roof. #Gwadar #Balochistan",
     image: {
       src: "/images/posts/gwadar-basin.jpg",
-      alt: "Fishing boats pulled up on the water below the dramatic rock cliffs of Gwadar's fishing basin",
+      alt: "Dramatic cliffs overlooking the calm sea at sunset in Gwadar",
       width: 1280,
       height: 1280,
     },
@@ -721,7 +721,7 @@ const demoPosts: Post[] = [
         id: "comment-23-2",
         authorName: "Omar Farooq",
         authorUsername: "omar.farooq",
-        text: "That harbour light is something else.",
+        text: "That light on the cliffs is something else.",
         createdAt: "2026-11-26T09:40:00+05:00",
       },
     ],

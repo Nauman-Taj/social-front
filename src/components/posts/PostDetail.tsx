@@ -2,8 +2,8 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import { PostCard } from "@/components/feed/PostCard";
+import { useFollow } from "@/components/shared/FollowProvider";
 import type { Post } from "@/types/post";
 
 interface PostDetailProps {
@@ -11,7 +11,7 @@ interface PostDetailProps {
 }
 
 export function PostDetail({ post }: PostDetailProps) {
-  const [following, setFollowing] = useState(false);
+  const { isFollowing, toggleFollow } = useFollow();
 
   return (
     <div className="space-y-4">
@@ -26,8 +26,8 @@ export function PostDetail({ post }: PostDetailProps) {
 
       <PostCard
         post={post}
-        following={following}
-        onToggleFollow={() => setFollowing((value) => !value)}
+        following={isFollowing(post.author.username)}
+        onToggleFollow={() => toggleFollow(post.author.username)}
         initialCommentsOpen
         priority
       />

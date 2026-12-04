@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
+import { useFollow } from "@/components/shared/FollowProvider";
 import { currentUser } from "@/data/users";
 import { formatCount } from "@/lib/utils";
 import type { User } from "@/types/user";
@@ -13,20 +13,13 @@ interface PeopleResultsProps {
 }
 
 export function PeopleResults({ users }: PeopleResultsProps) {
-  const [following, setFollowing] = useState<Record<string, boolean>>({});
-
-  function toggleFollow(username: string) {
-    setFollowing((current) => ({
-      ...current,
-      [username]: !current[username],
-    }));
-  }
+  const { isFollowing: isFollowingUser, toggleFollow } = useFollow();
 
   return (
     <ul className="mt-3 divide-y divide-line overflow-hidden rounded-card border border-line bg-card shadow-card">
       {users.map((user) => {
         const isCurrentUser = user.id === currentUser.id;
-        const isFollowing = Boolean(following[user.username]);
+        const isFollowing = isFollowingUser(user.username);
 
         return (
           <li
