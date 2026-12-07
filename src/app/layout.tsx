@@ -39,11 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${geistSans.variable} h-full`}
-    >
+    <html lang="en" className={`${geistSans.variable} h-full`}>
       <body className="min-h-dvh bg-app text-ink antialiased">
         <AppShell>{children}</AppShell>
       </body>

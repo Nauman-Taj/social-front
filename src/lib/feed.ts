@@ -20,9 +20,10 @@ export interface FeedPage {
   total: number;
 }
 
-function pageFromCursor(cursor: number): FeedPage {
+function pageFromCursor(cursor: number, limit = FEED_PAGE_SIZE): FeedPage {
   const safeCursor = Math.max(0, Math.min(cursor, posts.length));
-  const page = posts.slice(safeCursor, safeCursor + FEED_PAGE_SIZE);
+  const safeLimit = Math.max(0, Math.min(limit, posts.length - safeCursor));
+  const page = posts.slice(safeCursor, safeCursor + safeLimit);
   const nextCursor = safeCursor + page.length;
 
   return {
@@ -32,8 +33,17 @@ function pageFromCursor(cursor: number): FeedPage {
   };
 }
 
-export function getInitialFeedPage(): FeedPage {
-  return pageFromCursor(0);
+/**
+ * Builds the first feed page. `count` restores how many posts were already
+ * loaded before a refresh so the document is tall enough for the browser to
+ * restore the previous scroll position instead of clamping to the first page.
+ */
+export function getInitialFeedPage(count: number = FEED_PAGE_SIZE): FeedPage {
+  const limit = Number.isInteger(count)
+    ? Math.max(FEED_PAGE_SIZE, Math.min(count, posts.length))
+    : FEED_PAGE_SIZE;
+
+  return pageFromCursor(0, limit);
 }
 
 export async function fetchFeedPage(cursor: number): Promise<FeedPage> {

@@ -78,7 +78,9 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+    /* Keep scroll restoration instant so a refresh lands directly at the
+       saved position instead of animating down from the top. */
+    scroll-behavior: auto;
   }
 
   body {
@@ -110,10 +112,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     ::before,
     ::after {

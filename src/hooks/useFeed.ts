@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchFeedPage, type FeedPage } from "@/lib/feed";
+import { persistFeedCount } from "@/lib/feed-session";
 import type { Post } from "@/types/post";
 
 export type FeedStatus = "idle" | "loading" | "error" | "done";
@@ -21,6 +22,12 @@ export function useFeed(initialPage: FeedPage) {
   const seenIdsRef = useRef(
     new Set(initialPage.posts.map((post) => post.id)),
   );
+
+  // Keep the session cookie in sync so a refresh re-renders this many posts
+  // and the browser can restore the exact scroll offset.
+  useEffect(() => {
+    persistFeedCount(items.length);
+  }, [items.length]);
 
   const loadMore = useCallback(async () => {
     if (inFlightRef.current || cursor === null) {
