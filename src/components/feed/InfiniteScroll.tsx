@@ -87,6 +87,14 @@ export function InfiniteScroll({ initialPage }: InfiniteScrollProps) {
       ) : null}
 
       <div ref={sentinelRef} aria-hidden="true" className="h-px" />
+
+      {status === "idle" && hasMore ? (
+        <div className="flex justify-center">
+          <Button variant="secondary" size="sm" onClick={loadMore}>
+            Load more posts
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

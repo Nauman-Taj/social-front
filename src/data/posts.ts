@@ -33,9 +33,9 @@ const [
  * Replace with an API-backed feed once the backend is approved.
  *
  * Video clips are six-second, silent motion clips generated locally from
- * unique locally stored stills; they are demo media, not original footage.
+ * unique locally stored stills; they are sample media, not original footage.
  */
-const demoPosts: Post[] = [
+const basePosts: Post[] = [
   {
     id: "post-1",
     author: authorOf(hira),
@@ -64,7 +64,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-1-2",
         authorName: "Daniyal Raza",
-        authorUsername: "daniyal.raza",
+        authorUsername: "daniyalraza",
         text: "Best time of day in Karachi, easily.",
         createdAt: "2026-11-30T08:26:00+05:00",
       },
@@ -91,7 +91,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-2-1",
         authorName: "Ayesha Siddiqui",
-        authorUsername: "ayesha.siddiqui",
+        authorUsername: "ayeshasiddiqui",
         text: "The Duikar viewpoint is worth the climb every single time.",
         createdAt: "2026-11-30T07:20:00+05:00",
       },
@@ -117,14 +117,14 @@ const demoPosts: Post[] = [
       {
         id: "comment-3-1",
         authorName: "Omar Farooq",
-        authorUsername: "omar.farooq",
+        authorUsername: "omarfarooq",
         text: "Quiet Badshahi is a different kind of beautiful.",
         createdAt: "2026-11-29T19:40:00+05:00",
       },
       {
         id: "comment-3-2",
         authorName: "Fatima Noor",
-        authorUsername: "fatima.noor",
+        authorUsername: "fatimanoor",
         text: "I was there last week and it was packed. Lucky you.",
         createdAt: "2026-11-29T20:05:00+05:00",
       },
@@ -150,7 +150,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-4-1",
         authorName: "Bilal Ahmed",
-        authorUsername: "bilal.ahmed",
+        authorUsername: "bilalahmed",
         text: "That silver light only lasts about ten minutes.",
         createdAt: "2026-11-29T16:55:00+05:00",
       },
@@ -275,7 +275,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-9-1",
         authorName: "Ayesha Siddiqui",
-        authorUsername: "ayesha.siddiqui",
+        authorUsername: "ayeshasiddiqui",
         text: "Arches and light — my favourite combination.",
         createdAt: "2026-11-26T18:40:00+05:00",
       },
@@ -295,7 +295,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-10-1",
         authorName: "Bilal Ahmed",
-        authorUsername: "bilal.ahmed",
+        authorUsername: "bilalahmed",
         text: "The cricket arguments are the real attraction.",
         createdAt: "2026-11-25T21:55:00+05:00",
       },
@@ -328,7 +328,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-11-2",
         authorName: "Arham Qureshi",
-        authorUsername: "arham.qureshi",
+        authorUsername: "arhamqureshi",
         text: "Studio work can wait. This is research.",
         createdAt: "2026-11-29T15:20:00+05:00",
       },
@@ -354,14 +354,14 @@ const demoPosts: Post[] = [
       {
         id: "comment-12-1",
         authorName: "Mahnoor Ali",
-        authorUsername: "mahnoor.ali",
+        authorUsername: "mahnoorali",
         text: "Saving this for the next cold morning.",
         createdAt: "2026-11-29T13:05:00+05:00",
       },
       {
         id: "comment-12-2",
         authorName: "Fatima Noor",
-        authorUsername: "fatima.noor",
+        authorUsername: "fatimanoor",
         text: "The 'rude about it' amount is the correct amount.",
         createdAt: "2026-11-29T13:40:00+05:00",
       },
@@ -387,14 +387,14 @@ const demoPosts: Post[] = [
       {
         id: "comment-13-1",
         authorName: "Mehdi Raza",
-        authorUsername: "mehdi.raza",
+        authorUsername: "mehdiraza",
         text: "Those repeats are doing exactly what they should.",
         createdAt: "2026-11-29T10:05:00+05:00",
       },
       {
         id: "comment-13-2",
         authorName: "Mahnoor Ali",
-        authorUsername: "mahnoor.ali",
+        authorUsername: "mahnoorali",
         text: "The indigo in that cloth is unfair.",
         createdAt: "2026-11-29T10:40:00+05:00",
       },
@@ -428,7 +428,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-14-2",
         authorName: "Anum Shah",
-        authorUsername: "anum.shah",
+        authorUsername: "anumshah",
         text: "That light at this hour is everything.",
         createdAt: "2026-11-29T09:10:00+05:00",
       },
@@ -454,7 +454,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-15-1",
         authorName: "Ayesha Siddiqui",
-        authorUsername: "ayesha.siddiqui",
+        authorUsername: "ayeshasiddiqui",
         text: "Which collection? I need a slow-evening book.",
         createdAt: "2026-11-28T22:10:00+05:00",
       },
@@ -487,14 +487,14 @@ const demoPosts: Post[] = [
       {
         id: "comment-16-1",
         authorName: "Nadeem Hussain",
-        authorUsername: "nadeem.hussain",
+        authorUsername: "nadeemhussain",
         text: "The geometry always wins.",
         createdAt: "2026-11-28T19:40:00+05:00",
       },
       {
         id: "comment-16-2",
         authorName: "Bilal Ahmed",
-        authorUsername: "bilal.ahmed",
+        authorUsername: "bilalahmed",
         text: "That ceiling is a whole afternoon.",
         createdAt: "2026-11-28T20:10:00+05:00",
       },
@@ -561,7 +561,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-18-2",
         authorName: "Fatima Noor",
-        authorUsername: "fatima.noor",
+        authorUsername: "fatimanoor",
         text: "Next time stop for longer.",
         createdAt: "2026-11-28T11:30:00+05:00",
       },
@@ -587,7 +587,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-19-1",
         authorName: "Taimoor Khan",
-        authorUsername: "taimoor.khan",
+        authorUsername: "taimoorkhan",
         text: "The road always wins.",
         createdAt: "2026-11-27T19:45:00+05:00",
       },
@@ -620,7 +620,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-20-1",
         authorName: "Ayesha Siddiqui",
-        authorUsername: "ayesha.siddiqui",
+        authorUsername: "ayeshasiddiqui",
         text: "I need the corner shop name.",
         createdAt: "2026-11-27T13:20:00+05:00",
       },
@@ -647,14 +647,14 @@ const demoPosts: Post[] = [
       {
         id: "comment-21-1",
         authorName: "Arham Qureshi",
-        authorUsername: "arham.qureshi",
+        authorUsername: "arhamqureshi",
         text: "The disputed run-out is the whole point.",
         createdAt: "2026-11-27T10:00:00+05:00",
       },
       {
         id: "comment-21-2",
         authorName: "Faraz Iqbal",
-        authorUsername: "faraz.iqbal",
+        authorUsername: "faraziqbal",
         text: "Every rooftop has one.",
         createdAt: "2026-11-27T10:30:00+05:00",
       },
@@ -680,7 +680,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-22-1",
         authorName: "Daniyal Raza",
-        authorUsername: "daniyal.raza",
+        authorUsername: "daniyalraza",
         text: "The last session was the whole match.",
         createdAt: "2026-11-26T21:05:00+05:00",
       },
@@ -720,7 +720,7 @@ const demoPosts: Post[] = [
       {
         id: "comment-23-2",
         authorName: "Omar Farooq",
-        authorUsername: "omar.farooq",
+        authorUsername: "omarfarooq",
         text: "That light on the cliffs is something else.",
         createdAt: "2026-11-26T09:40:00+05:00",
       },
@@ -729,9 +729,9 @@ const demoPosts: Post[] = [
 ];
 
 /**
- * Newest first. Sorting keeps newly added demo accounts interleaved with the
+ * Newest first. Sorting keeps newly added accounts interleaved with the
  * original feed instead of appending them at the end.
  */
-export const posts: Post[] = [...demoPosts].sort(
+export const posts: Post[] = [...basePosts].sort(
   (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
 );

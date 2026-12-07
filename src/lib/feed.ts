@@ -10,7 +10,9 @@ import type { Post } from "@/types/post";
  */
 export const FEED_PAGE_SIZE = 4;
 
-const MOCK_LATENCY_MS = 600;
+// Local mock data needs no artificial network delay. A very short pause keeps
+// the loading state observable without making the feed feel stalled.
+const MOCK_LATENCY_MS = 150;
 
 export interface FeedPage {
   posts: Post[];

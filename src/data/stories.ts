@@ -9,7 +9,7 @@ export const stories: Story[] = [
   {
     id: "story-3",
     name: "Bilal Ahmed",
-    username: "bilal.ahmed",
+    username: "bilalahmed",
     image: "/images/posts/lahore-mosque.jpg",
     alt: "Badshahi Mosque in Lahore",
     createdAt: "2026-11-30T08:10:00+05:00",
@@ -41,7 +41,7 @@ export const stories: Story[] = [
   {
     id: "story-5",
     name: "Mahnoor Ali",
-    username: "mahnoor.ali",
+    username: "mahnoorali",
     image: "/images/posts/shalimar-arches.jpg",
     alt: "Arches reflected in the water at Shalimar Gardens",
     createdAt: "2026-11-30T11:50:00+05:00",
@@ -65,7 +65,7 @@ export const stories: Story[] = [
   {
     id: "story-8",
     name: "Daniyal Raza",
-    username: "daniyal.raza",
+    username: "daniyalraza",
     image: "/images/posts/rawalpindi-bazaar.jpg",
     alt: "An elderly man pulling a cart through a busy Rawalpindi market",
     createdAt: "2026-11-30T15:10:00+05:00",
@@ -73,7 +73,7 @@ export const stories: Story[] = [
   {
     id: "story-9",
     name: "Ayesha Siddiqui",
-    username: "ayesha.siddiqui",
+    username: "ayeshasiddiqui",
     image: "/images/posts/chai-lahore.jpg",
     alt: "A glass of masala chai with fresh ginger",
     createdAt: "2026-11-30T15:40:00+05:00",
@@ -81,7 +81,7 @@ export const stories: Story[] = [
   {
     id: "story-10",
     name: "Omar Farooq",
-    username: "omar.farooq",
+    username: "omarfarooq",
     image: "/images/posts/karachi-skyline.jpg",
     alt: "Karachi's skyline above the coastline at Clifton",
     createdAt: "2026-11-30T16:05:00+05:00",
@@ -89,7 +89,7 @@ export const stories: Story[] = [
   {
     id: "story-11",
     name: "Fatima Noor",
-    username: "fatima.noor",
+    username: "fatimanoor",
     image: "/images/posts/books-islamabad.jpg",
     alt: "Tall wooden bookshelves filled with books in a quiet library",
     createdAt: "2026-11-30T16:30:00+05:00",
@@ -97,7 +97,7 @@ export const stories: Story[] = [
   {
     id: "story-12",
     name: "Nadeem Hussain",
-    username: "nadeem.hussain",
+    username: "nadeemhussain",
     image: "/images/posts/ajrak-hyderabad.jpg",
     alt: "Colourful ajrak block-printed cloth drying outdoors",
     createdAt: "2026-11-30T17:00:00+05:00",
@@ -105,7 +105,7 @@ export const stories: Story[] = [
   {
     id: "story-13",
     name: "Taimoor Khan",
-    username: "taimoor.khan",
+    username: "taimoorkhan",
     image: "/images/posts/hunza-altit-poster.jpg",
     alt: "Terraced fields and high peaks in the Hunza valley",
     createdAt: "2026-11-30T17:25:00+05:00",
@@ -113,7 +113,7 @@ export const stories: Story[] = [
   {
     id: "story-14",
     name: "Rizwan Aslam",
-    username: "rizwan.aslam",
+    username: "rizwanaslam",
     image: "/images/posts/samosa-faisalabad.jpg",
     alt: "Crispy samosas on a white plate with chutneys",
     createdAt: "2026-11-30T17:50:00+05:00",
@@ -121,7 +121,7 @@ export const stories: Story[] = [
   {
     id: "story-15",
     name: "Arham Qureshi",
-    username: "arham.qureshi",
+    username: "arhamqureshi",
     image: "/images/posts/cricket-karachi.jpg",
     alt: "Cricketers in action on the field during a match",
     createdAt: "2026-11-30T18:15:00+05:00",
@@ -129,7 +129,7 @@ export const stories: Story[] = [
   {
     id: "story-16",
     name: "Mehdi Raza",
-    username: "mehdi.raza",
+    username: "mehdiraza",
     image: "/images/posts/calligraphy-quill.jpg",
     alt: "A feather quill, an ink bottle and a pen on an open newspaper",
     createdAt: "2026-11-30T18:40:00+05:00",
@@ -137,7 +137,7 @@ export const stories: Story[] = [
   {
     id: "story-17",
     name: "Salman Javed",
-    username: "salman.javed",
+    username: "salmanjaved",
     image: "/images/posts/guitar-lahore.jpg",
     alt: "Close-up of an acoustic guitar's strings and soundhole",
     createdAt: "2026-11-30T19:05:00+05:00",
@@ -145,7 +145,7 @@ export const stories: Story[] = [
   {
     id: "story-18",
     name: "Anum Shah",
-    username: "anum.shah",
+    username: "anumshah",
     image: "/images/posts/skardu-lake.jpg",
     alt: "Autumn reflections at Shangrila Lake near Skardu",
     createdAt: "2026-11-30T19:30:00+05:00",
@@ -153,7 +153,7 @@ export const stories: Story[] = [
   {
     id: "story-19",
     name: "Faraz Iqbal",
-    username: "faraz.iqbal",
+    username: "faraziqbal",
     image: "/images/posts/gwadar-basin.jpg",
     alt: "Rocky cliffs above the sea at Gwadar",
     createdAt: "2026-11-30T19:55:00+05:00",

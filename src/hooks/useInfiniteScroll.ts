@@ -8,6 +8,14 @@ interface UseInfiniteScrollOptions {
   rootMargin?: string;
 }
 
+function bottomMarginPx(rootMargin: string): number {
+  const parts = rootMargin.trim().split(/\s+/);
+  const bottom = parts[2] ?? parts[0] ?? "0px";
+  const value = Number.parseFloat(bottom);
+
+  return Number.isFinite(value) ? value : 0;
+}
+
 /**
  * Observes a sentinel element and calls `onLoadMore` when it approaches the
  * viewport. The callback is kept in a ref so changing it does not recreate
@@ -42,6 +50,16 @@ export function useInfiniteScroll<T extends Element>({
     );
 
     observer.observe(sentinel);
+
+    // Safety net: request the next page if the sentinel is already inside the
+    // trigger margin but the observer callback has not fired yet (for example
+    // after a cached page restore or a fast scroll).
+    const rect = sentinel.getBoundingClientRect();
+    const triggerLine = window.innerHeight + bottomMarginPx(rootMargin);
+
+    if (rect.top <= triggerLine) {
+      onLoadMoreRef.current();
+    }
 
     return () => observer.disconnect();
   }, [enabled, rootMargin]);

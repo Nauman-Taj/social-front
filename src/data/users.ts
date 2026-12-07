@@ -7,7 +7,7 @@ import type { User } from "@/types/user";
 export const currentUser: User = {
   id: "user-current",
   name: "Saqib Shokat",
-  username: "saqib.shokat",
+  username: "saqibshokat",
   bio: "Product designer in Karachi. Sea breeze, chai and too many notebooks.",
   location: "Karachi, Pakistan",
   status: "Designing in the quiet hours",
@@ -31,7 +31,7 @@ export const creators: User[] = [
   {
     id: "user-bilal",
     name: "Bilal Ahmed",
-    username: "bilal.ahmed",
+    username: "bilalahmed",
     bio: "Old city lanes, Mughal arches and film photography.",
     location: "Lahore, Pakistan",
     status: "Shooting the old city",
@@ -64,7 +64,7 @@ export const creators: User[] = [
   {
     id: "user-mahnoor",
     name: "Mahnoor Ali",
-    username: "mahnoor.ali",
+    username: "mahnoorali",
     bio: "Blue pottery, shrine courtyards and family recipes.",
     location: "Multan, Pakistan",
     status: "In the blue pottery studio",
@@ -97,7 +97,7 @@ export const creators: User[] = [
   {
     id: "user-daniyal",
     name: "Daniyal Raza",
-    username: "daniyal.raza",
+    username: "daniyalraza",
     bio: "Streets, rooftops and the occasional cricket match.",
     location: "Rawalpindi, Pakistan",
     status: "Rooftop cricket season",
@@ -108,7 +108,7 @@ export const creators: User[] = [
   {
     id: "user-ayesha",
     name: "Ayesha Siddiqui",
-    username: "ayesha.siddiqui",
+    username: "ayeshasiddiqui",
     bio: "Recipe tester, chai snob and chronic over-caterer.",
     location: "Lahore, Pakistan",
     status: "Testing a new chai recipe",
@@ -119,7 +119,7 @@ export const creators: User[] = [
   {
     id: "user-omar",
     name: "Omar Farooq",
-    username: "omar.farooq",
+    username: "omarfarooq",
     bio: "Architecture student. Rooftops, balconies and the old city at noon.",
     location: "Karachi, Pakistan",
     status: "Measuring rooftops",
@@ -130,7 +130,7 @@ export const creators: User[] = [
   {
     id: "user-fatima",
     name: "Fatima Noor",
-    username: "fatima.noor",
+    username: "fatimanoor",
     bio: "Bookseller. Poetry on the bus, novels on the balcony.",
     location: "Islamabad, Pakistan",
     status: "Between two books",
@@ -141,7 +141,7 @@ export const creators: User[] = [
   {
     id: "user-nadeem",
     name: "Nadeem Hussain",
-    username: "nadeem.hussain",
+    username: "nadeemhussain",
     bio: "Block prints, indigo vats and the smell of fresh cotton.",
     location: "Hyderabad, Pakistan",
     status: "Pulling another print",
@@ -152,7 +152,7 @@ export const creators: User[] = [
   {
     id: "user-taimoor",
     name: "Taimoor Khan",
-    username: "taimoor.khan",
+    username: "taimoorkhan",
     bio: "Trek guide in the Karakoram. Happiest above the tree line.",
     location: "Gilgit, Pakistan",
     status: "Packing for the next pass",
@@ -163,7 +163,7 @@ export const creators: User[] = [
   {
     id: "user-rizwan",
     name: "Rizwan Aslam",
-    username: "rizwan.aslam",
+    username: "rizwanaslam",
     bio: "Street food, textile markets and the best samosas in Faisalabad.",
     location: "Faisalabad, Pakistan",
     status: "On the samosa trail",
@@ -174,7 +174,7 @@ export const creators: User[] = [
   {
     id: "user-arham",
     name: "Arham Qureshi",
-    username: "arham.qureshi",
+    username: "arhamqureshi",
     bio: "Cricket writer. Tape-ball leagues, Test matches and everything between.",
     location: "Karachi, Pakistan",
     status: "Scorecard open",
@@ -185,7 +185,7 @@ export const creators: User[] = [
   {
     id: "user-mehdi",
     name: "Mehdi Raza",
-    username: "mehdi.raza",
+    username: "mehdiraza",
     bio: "Calligraphy, ink stains and very particular paper.",
     location: "Islamabad, Pakistan",
     status: "Ink on the desk",
@@ -196,7 +196,7 @@ export const creators: User[] = [
   {
     id: "user-salman",
     name: "Salman Javed",
-    username: "salman.javed",
+    username: "salmanjaved",
     bio: "Guitar, vinyl and late-night rehearsals.",
     location: "Lahore, Pakistan",
     status: "Side B, again",
@@ -207,7 +207,7 @@ export const creators: User[] = [
   {
     id: "user-anum",
     name: "Anum Shah",
-    username: "anum.shah",
+    username: "anumshah",
     bio: "Lakes, light and the long road north.",
     location: "Skardu, Pakistan",
     status: "Chasing lake light",
@@ -218,7 +218,7 @@ export const creators: User[] = [
   {
     id: "user-faraz",
     name: "Faraz Iqbal",
-    username: "faraz.iqbal",
+    username: "faraziqbal",
     bio: "Gwadar mornings, boats and salt on everything.",
     location: "Gwadar, Pakistan",
     status: "Waiting for the tide",
@@ -228,7 +228,7 @@ export const creators: User[] = [
   },
 ];
 
-const suggestedUsernames = ["ayesha.siddiqui", "omar.farooq", "taimoor.khan"];
+const suggestedUsernames = ["ayeshasiddiqui", "omarfarooq", "taimoorkhan"];
 
 export const suggestedUsers: User[] = creators.filter((user) =>
   suggestedUsernames.includes(user.username),

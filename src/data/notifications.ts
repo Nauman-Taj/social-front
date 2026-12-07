@@ -32,7 +32,7 @@ export const notifications: AppNotification[] = [
   {
     id: "notification-4",
     type: "comment",
-    actor: { name: "Bilal Ahmed", username: "bilal.ahmed" },
+    actor: { name: "Bilal Ahmed", username: "bilalahmed" },
     postId: "post-3",
     message:
       "That courtyard light is something else. You should see it on a winter morning.",
@@ -42,7 +42,7 @@ export const notifications: AppNotification[] = [
   {
     id: "notification-5",
     type: "comment",
-    actor: { name: "Mahnoor Ali", username: "mahnoor.ali" },
+    actor: { name: "Mahnoor Ali", username: "mahnoorali" },
     postId: "post-4",
     message: "Blue pottery and rose petals — you described Multan perfectly.",
     createdAt: "2026-12-01T12:30:00+05:00",
@@ -66,7 +66,7 @@ export const notifications: AppNotification[] = [
   {
     id: "notification-8",
     type: "comment",
-    actor: { name: "Daniyal Raza", username: "daniyal.raza" },
+    actor: { name: "Daniyal Raza", username: "daniyalraza" },
     postId: "post-9",
     message: "Next time there's a match at the fort, you're coming with us.",
     createdAt: "2026-11-30T16:45:00+05:00",

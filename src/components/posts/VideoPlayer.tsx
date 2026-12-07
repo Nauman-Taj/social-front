@@ -111,7 +111,7 @@ export function VideoPlayer({ video, authorName, eager = false }: VideoPlayerPro
         muted={muted}
         loop
         playsInline
-        preload={eager ? "auto" : "metadata"}
+        preload={eager ? "auto" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(event) => {

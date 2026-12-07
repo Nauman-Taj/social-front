@@ -26,7 +26,7 @@ export function LocalPostDetail({ id }: LocalPostDetailProps) {
         <EmptyState
           icon={FileQuestion}
           title="Post not available"
-          description="This post was created in this browser session. Local demo posts reset when the page reloads."
+          description="This post was created in this browser session. Local posts reset when the page reloads."
         >
           <Link href="/create" className={buttonStyles({ size: "sm" })}>
             Create a post
