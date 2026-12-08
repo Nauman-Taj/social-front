@@ -1,14 +1,16 @@
-"use client";
+﻿"use client";
 
 import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 import { notifications as seedNotifications } from "@/data/notifications";
+import { apiFetch, isApiEnabled } from "@/lib/api";
 import { getNotificationPostPreviews } from "@/lib/notifications";
 import type { AppNotification } from "@/types/notification";
 import type { PostPreview } from "@/types/post";
@@ -21,17 +23,56 @@ interface NotificationsContextValue {
   markAllRead: () => void;
 }
 
+interface NotificationsResponse {
+  notifications: AppNotification[];
+  unread: number;
+}
+
 const NotificationsContext =
   createContext<NotificationsContextValue | null>(null);
 
-const postPreviews = getNotificationPostPreviews(seedNotifications);
+const seedPreviews = getNotificationPostPreviews(seedNotifications);
 
 /**
- * Local notification store shared by the navigation badge and the
- * notifications page. Replace with an API-backed store once a backend exists.
+ * Notification store shared by the navigation badge and notifications page.
+ * Loads from the API when configured, otherwise uses local mock data.
+ * Read actions stay local until auth-integrated mutations are available.
  */
 export function NotificationsProvider({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState(seedNotifications);
+  const [postPreviews, setPostPreviews] =
+    useState<Record<string, PostPreview>>(seedPreviews);
+
+  useEffect(() => {
+    if (!isApiEnabled()) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function load() {
+      try {
+        const data = await apiFetch<NotificationsResponse>("/notifications", {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        setNotifications(data.notifications);
+        setPostPreviews(getNotificationPostPreviews(data.notifications));
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.warn(
+          "[notifications] Could not load API notifications; using local mock data.",
+          error,
+        );
+      }
+    }
+
+    void load();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   const markRead = useCallback((id: string) => {
     setNotifications((current) =>
@@ -41,6 +82,14 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
           : notification,
       ),
     );
+
+    if (isApiEnabled()) {
+      void apiFetch(`/notifications/${encodeURIComponent(id)}/read`, {
+        method: "POST",
+      }).catch((error) => {
+        console.warn("[notifications] Could not mark notification as read.", error);
+      });
+    }
   }, []);
 
   const markAllRead = useCallback(() => {
@@ -49,6 +98,14 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
         ? current.map((notification) => ({ ...notification, read: true }))
         : current,
     );
+
+    if (isApiEnabled()) {
+      void apiFetch("/notifications/read-all", { method: "POST" }).catch(
+        (error) => {
+          console.warn("[notifications] Could not mark all notifications as read.", error);
+        },
+      );
+    }
   }, []);
 
   const unreadCount = notifications.filter(
@@ -63,7 +120,7 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
       markRead,
       markAllRead,
     }),
-    [notifications, unreadCount, markRead, markAllRead],
+    [notifications, postPreviews, unreadCount, markRead, markAllRead],
   );
 
   return (
