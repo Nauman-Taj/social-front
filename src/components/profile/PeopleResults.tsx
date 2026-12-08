@@ -20,7 +20,7 @@ export function PeopleResults({ users }: PeopleResultsProps) {
     <ul className="mt-3 divide-y divide-line overflow-hidden rounded-card border border-line bg-card shadow-card">
       {users.map((user) => {
         const isCurrentUser = sessionUser ? user.id === sessionUser.id : false;
-        const isFollowing = isFollowingUser(user.username);
+        const isFollowing = isFollowingUser(user.username, user.isFollowing);
 
         return (
           <li
@@ -61,7 +61,7 @@ export function PeopleResults({ users }: PeopleResultsProps) {
               <FollowButton
                 name={user.name}
                 following={isFollowing}
-                onToggle={() => toggleFollow(user.username)}
+                onToggle={() => toggleFollow(user.username, user.isFollowing)}
               />
             )}
           </li>

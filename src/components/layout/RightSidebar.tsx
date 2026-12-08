@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useSession } from "@/components/auth/SessionProvider";
 import { SearchForm } from "@/components/shared/SearchForm";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
@@ -14,6 +15,7 @@ import type { User } from "@/types/user";
 
 export function RightSidebar() {
   const pathname = usePathname();
+  const { user } = useSession();
   const { isFollowing, toggleFollow } = useFollow();
   const [suggestedUsers, setSuggestedUsers] = useState<User[]>(mockSuggestedUsers);
 
@@ -43,7 +45,7 @@ export function RightSidebar() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [user?.id]);
 
   const viewedUsername = pathname.startsWith("/u/")
     ? pathname.slice(3).toLowerCase()
@@ -104,8 +106,8 @@ export function RightSidebar() {
                 </Link>
                 <FollowButton
                   name={user.name}
-                  following={isFollowing(user.username)}
-                  onToggle={() => toggleFollow(user.username)}
+                  following={isFollowing(user.username, user.isFollowing)}
+                  onToggle={() => toggleFollow(user.username, user.isFollowing)}
                 />
               </li>
             ))}

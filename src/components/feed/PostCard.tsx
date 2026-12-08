@@ -10,6 +10,7 @@ import { VideoPlayer } from "@/components/posts/VideoPlayer";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
 import { RelativeTime } from "@/components/shared/RelativeTime";
+import { ApiError, apiFetch, isApiEnabled } from "@/lib/api";
 import { cn, copyToClipboard } from "@/lib/utils";
 import type { Post, PostComment } from "@/types/post";
 
@@ -80,6 +81,9 @@ export function PostCard({
   const [comments, setComments] = useState<PostComment[]>(post.comments);
   const [commentsOpen, setCommentsOpen] = useState(initialCommentsOpen);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
+  const [likeError, setLikeError] = useState<string | null>(null);
+  const { user } = useSession();
+  const likePending = useRef(false);
   const shareTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -90,21 +94,50 @@ export function PostCard({
     };
   }, []);
 
-  function handleLike() {
+  async function handleLike() {
+    if (likePending.current) return;
+    setLikeError(null);
+
+    if (!user) {
+      setLikeError("Log in to like posts.");
+      return;
+    }
+
     const nextLiked = !liked;
     setLiked(nextLiked);
-    setLikeCount((count) => count + (nextLiked ? 1 : -1));
+    const previousCount = likeCount;
+    setLikeCount(Math.max(0, previousCount + (nextLiked ? 1 : -1)));
+
+    if (!isApiEnabled() || post.id.startsWith("local-")) return;
+
+    likePending.current = true;
+    try {
+      const result = await apiFetch<{ liked: boolean; likes: number }>(
+        `/posts/${encodeURIComponent(post.id)}/like`,
+        { method: "POST" },
+      );
+      setLiked(result.liked);
+      setLikeCount(result.likes);
+    } catch (error) {
+      setLiked(!nextLiked);
+      setLikeCount(previousCount);
+      setLikeError(
+        error instanceof ApiError && error.status === 401
+          ? "Your session expired. Log in again to like posts."
+          : "Could not update your like. Please try again.",
+      );
+    } finally {
+      likePending.current = false;
+    }
   }
 
   function handleToggleComments() {
     setCommentsOpen((open) => !open);
   }
 
-  const { user } = useSession();
-
-  function handleAddComment(text: string) {
-    if (!user) return;
-    const comment: PostComment = {
+  async function handleAddComment(text: string) {
+    if (!user) throw new Error("Log in to comment.");
+    const localComment: PostComment = {
       id: `comment-${post.id}-${Date.now()}`,
       authorName: user.name,
       authorUsername: user.username,
@@ -112,7 +145,20 @@ export function PostCard({
       createdAt: new Date().toISOString(),
     };
 
-    setComments((current) => [...current, comment]);
+    if (!isApiEnabled() || post.id.startsWith("local-")) {
+      setComments((current) => [...current, localComment]);
+      return;
+    }
+
+    const result = await apiFetch<{ comment: PostComment }>(
+      `/posts/${encodeURIComponent(post.id)}/comments`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      },
+    );
+    setComments((current) => [...current, result.comment]);
   }
 
   async function handleShare() {
@@ -203,6 +249,23 @@ export function PostCard({
           onToggleComments={handleToggleComments}
           onShare={handleShare}
         />
+        {likeError ? (
+          <p role="status" className="mt-1 text-xs text-muted">
+            {likeError.includes("Log in") || likeError.includes("session expired") ? (
+              <>
+                {likeError}{" "}
+                <Link
+                  href="/login"
+                  className="font-medium text-primary hover:text-primary-hover hover:underline"
+                >
+                  Go to login
+                </Link>
+              </>
+            ) : (
+              likeError
+            )}
+          </p>
+        ) : null}
       </div>
 
       <div className="px-4 pb-4 pt-1">

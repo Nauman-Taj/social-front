@@ -5,12 +5,13 @@ import { useId, useState, type FormEvent } from "react";
 import { useSession } from "@/components/auth/SessionProvider";
 import { Avatar } from "@/components/shared/Avatar";
 import { RelativeTime } from "@/components/shared/RelativeTime";
+import { ApiError } from "@/lib/api";
 import { getUserByUsername } from "@/lib/users";
 import type { PostComment } from "@/types/post";
 
 interface CommentSectionProps {
   comments: PostComment[];
-  onAddComment: (text: string) => void;
+  onAddComment: (text: string) => void | Promise<void>;
 }
 
 export function CommentSection({
@@ -18,10 +19,12 @@ export function CommentSection({
   onAddComment,
 }: CommentSectionProps) {
   const [value, setValue] = useState("");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const inputId = useId();
   const { user } = useSession();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = value.trim();
 
@@ -29,8 +32,20 @@ export function CommentSection({
       return;
     }
 
-    onAddComment(text);
-    setValue("");
+    setError(null);
+    setPending(true);
+    try {
+      await onAddComment(text);
+      setValue("");
+    } catch (submitError) {
+      setError(
+        submitError instanceof ApiError && submitError.status === 401
+          ? "Your session expired. Log in again to comment."
+          : "Could not post your comment. Please try again.",
+      );
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -87,15 +102,15 @@ export function CommentSection({
             value={value}
             onChange={(event) => setValue(event.target.value)}
             placeholder="Add a comment…"
-            maxLength={280}
+            maxLength={500}
             className="h-9 min-w-0 flex-1 rounded-full border border-line bg-app px-3.5 text-sm text-ink placeholder:text-muted focus:border-primary focus:bg-card focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
           <button
             type="submit"
-            disabled={value.trim().length === 0}
+            disabled={value.trim().length === 0 || pending}
             className="h-9 shrink-0 rounded-full px-3 text-sm font-semibold text-primary transition-colors hover:text-primary-hover disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Post
+            {pending ? "Posting…" : "Post"}
           </button>
         </form>
       ) : (
@@ -106,6 +121,16 @@ export function CommentSection({
           to comment.
         </p>
       )}
+      {error ? (
+        <p role="alert" className="mt-2 text-xs text-like">
+          {error}{" "}
+          {error.includes("Log in") ? (
+            <Link href="/login" className="font-medium underline">
+              Go to login
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
     </div>
   );
 }

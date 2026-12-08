@@ -10,11 +10,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
+import { useSession } from "@/components/auth/SessionProvider";
 import { NotificationItem } from "@/components/notifications/NotificationItem";
 import { useNotifications } from "@/components/notifications/NotificationsProvider";
 import { Button, buttonStyles } from "@/components/shared/Button";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { cn } from "@/lib/utils";
+import { isApiEnabled } from "@/lib/api";
 import type { AppNotification, NotificationType } from "@/types/notification";
 import type { PostPreview } from "@/types/post";
 
@@ -54,9 +56,24 @@ const emptyStates: Record<
 };
 
 export function NotificationsList() {
+  const { user } = useSession();
   const { notifications, postPreviews, unreadCount, markRead, markAllRead } =
     useNotifications();
   const [filter, setFilter] = useState<NotificationFilter>("all");
+
+  if (isApiEnabled() && !user) {
+    return (
+      <EmptyState
+        icon={Bell}
+        title="Log in to see notifications"
+        description="Your likes, comments and new followers will appear here."
+      >
+        <Link href="/login" className={buttonStyles({ variant: "primary", size: "sm" })}>
+          Log in
+        </Link>
+      </EmptyState>
+    );
+  }
 
   const filteredNotifications =
     filter === "all"

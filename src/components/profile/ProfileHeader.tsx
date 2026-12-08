@@ -20,13 +20,16 @@ export function ProfileHeader({
 }: ProfileHeaderProps) {
   const { isFollowing: isFollowingUser, toggleFollow } = useFollow();
   const { logout, isMock } = useSession();
-  const following = isFollowingUser(user.username);
+  const following = isFollowingUser(user.username, user.isFollowing);
 
   const stats = [
     { label: "Posts", value: String(postsCount) },
     {
       label: "Followers",
-      value: (user.followers + (following ? 1 : 0)).toLocaleString("en-US"),
+      value: (
+        user.followers +
+        (following === Boolean(user.isFollowing) ? 0 : following ? 1 : -1)
+      ).toLocaleString("en-US"),
     },
     { label: "Following", value: user.following.toLocaleString("en-US") },
   ];
@@ -68,7 +71,7 @@ export function ProfileHeader({
               <FollowButton
                 name={user.name}
                 following={following}
-                onToggle={() => toggleFollow(user.username)}
+                onToggle={() => toggleFollow(user.username, user.isFollowing)}
                 size="md"
                 className="ml-auto"
               />

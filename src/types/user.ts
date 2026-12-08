@@ -8,4 +8,5 @@ export interface User {
   followers: number;
   following: number;
   posts: number;
+  isFollowing?: boolean;
 }

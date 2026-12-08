@@ -15,6 +15,7 @@ import { useSession } from "@/components/auth/SessionProvider";
 import { useCreatedPosts } from "@/components/posts/CreatedPostsProvider";
 import { Avatar } from "@/components/shared/Avatar";
 import { Button, buttonStyles } from "@/components/shared/Button";
+import { apiFetch, isApiEnabled } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { Post } from "@/types/post";
 
@@ -27,6 +28,7 @@ const ALLOWED_IMAGE_TYPES = new Set([
 ]);
 
 interface SelectedImage {
+  file: File;
   previewUrl: string;
   width: number;
   height: number;
@@ -67,10 +69,15 @@ export function CreatePost() {
   const [image, setImage] = useState<SelectedImage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isReadingImage, setIsReadingImage] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [dragActive, setDragActive] = useState(false);
 
   const trimmedCaption = caption.trim();
-  const canShare = Boolean(trimmedCaption || image) && !isReadingImage && Boolean(user);
+  const canShare =
+    Boolean(trimmedCaption || image) &&
+    !isReadingImage &&
+    !isSubmitting &&
+    Boolean(user);
 
   async function selectFile(file: File | undefined) {
     if (!file) {
@@ -99,6 +106,7 @@ export function CreatePost() {
       }
 
       setImage({
+        file,
         previewUrl: URL.createObjectURL(file),
         ...dimensions,
       });
@@ -130,7 +138,7 @@ export function CreatePost() {
     setError(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!user) {
@@ -144,6 +152,10 @@ export function CreatePost() {
 
     if (!trimmedCaption && !image) {
       setError("Add a caption or a photo before sharing.");
+      return;
+    }
+    if (isApiEnabled() && !trimmedCaption) {
+      setError("Add a caption before sharing. The connected API requires one.");
       return;
     }
 
@@ -173,8 +185,49 @@ export function CreatePost() {
       comments: [],
     };
 
-    addPost(post);
-    router.push("/profile");
+    if (!isApiEnabled()) {
+      addPost(post);
+      router.push("/profile");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setError(null);
+    try {
+      let imageSrc: string | undefined;
+      if (image) {
+        const formData = new FormData();
+        formData.append("file", image.file);
+        const uploaded = await apiFetch<{ url: string }>("/uploads", {
+          method: "POST",
+          body: formData,
+        });
+        imageSrc = uploaded.url;
+      }
+
+      await apiFetch<{ post: Post }>("/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          caption: trimmedCaption,
+          location: location.trim() || undefined,
+          imageSrc,
+          imageAlt: image ? post.image?.alt : undefined,
+          imageWidth: image?.width,
+          imageHeight: image?.height,
+        }),
+      });
+      router.push("/profile");
+      router.refresh();
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Could not share your post. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -333,7 +386,11 @@ export function CreatePost() {
           Cancel
         </Link>
         <Button type="submit" disabled={!canShare}>
-          {isReadingImage ? "Loading..." : "Share"}
+          {isReadingImage
+            ? "Loading..."
+            : isSubmitting
+              ? "Sharing..."
+              : "Share"}
         </Button>
       </div>
     </form>
