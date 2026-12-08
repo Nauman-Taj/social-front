@@ -1,9 +1,10 @@
+﻿"use client";
+
 import { Heart, ImageIcon, MessageCircle, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonStyles } from "@/components/shared/Button";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { currentUser } from "@/data/users";
 import { formatCount } from "@/lib/utils";
 import type { Post } from "@/types/post";
 import type { User } from "@/types/user";
@@ -11,17 +12,19 @@ import type { User } from "@/types/user";
 interface ProfilePostsProps {
   user: User;
   posts: Post[];
+  isCurrentUser: boolean;
 }
-
 function captionExcerpt(post: Post): string {
   const caption = post.caption.replace(/\s+/g, " ").trim();
 
   return caption.length > 90 ? `${caption.slice(0, 87)}…` : caption;
 }
 
-export function ProfilePosts({ user, posts }: ProfilePostsProps) {
-  const isCurrentUser = user.id === currentUser.id;
-
+export function ProfilePosts({
+  user,
+  posts,
+  isCurrentUser,
+}: ProfilePostsProps) {
   return (
     <section aria-label={`${user.name}'s posts`} className="space-y-3">
       <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">
@@ -106,3 +109,4 @@ export function ProfilePosts({ user, posts }: ProfilePostsProps) {
     </section>
   );
 }
+

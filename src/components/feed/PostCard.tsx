@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useSession } from "@/components/auth/SessionProvider";
 import { CommentSection } from "@/components/posts/CommentSection";
 import { PostActions } from "@/components/posts/PostActions";
 import { VideoPlayer } from "@/components/posts/VideoPlayer";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
 import { RelativeTime } from "@/components/shared/RelativeTime";
-import { currentUser } from "@/data/users";
 import { cn, copyToClipboard } from "@/lib/utils";
 import type { Post, PostComment } from "@/types/post";
 
@@ -100,11 +100,14 @@ export function PostCard({
     setCommentsOpen((open) => !open);
   }
 
+  const { user } = useSession();
+
   function handleAddComment(text: string) {
+    if (!user) return;
     const comment: PostComment = {
       id: `comment-${post.id}-${Date.now()}`,
-      authorName: currentUser.name,
-      authorUsername: currentUser.username,
+      authorName: user.name,
+      authorUsername: user.username,
       text,
       createdAt: new Date().toISOString(),
     };
@@ -127,7 +130,7 @@ export function PostCard({
     }, 2200);
   }
 
-  const isOwnPost = post.author.id === currentUser.id;
+  const isOwnPost = user ? post.author.id === user.id : false;
   const hasMedia = Boolean(post.image || post.video);
 
   return (

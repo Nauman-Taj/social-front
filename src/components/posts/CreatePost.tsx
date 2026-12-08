@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ImagePlus, MapPin, TriangleAlert, X } from "lucide-react";
 import Image from "next/image";
@@ -11,10 +11,10 @@ import {
   type DragEvent,
   type FormEvent,
 } from "react";
+import { useSession } from "@/components/auth/SessionProvider";
 import { useCreatedPosts } from "@/components/posts/CreatedPostsProvider";
 import { Avatar } from "@/components/shared/Avatar";
 import { Button, buttonStyles } from "@/components/shared/Button";
-import { currentUser } from "@/data/users";
 import { cn } from "@/lib/utils";
 import type { Post } from "@/types/post";
 
@@ -60,6 +60,7 @@ function readImageDimensions(
 export function CreatePost() {
   const router = useRouter();
   const { addPost } = useCreatedPosts();
+  const { user } = useSession();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [caption, setCaption] = useState("");
   const [location, setLocation] = useState("");
@@ -69,7 +70,7 @@ export function CreatePost() {
   const [dragActive, setDragActive] = useState(false);
 
   const trimmedCaption = caption.trim();
-  const canShare = Boolean(trimmedCaption || image) && !isReadingImage;
+  const canShare = Boolean(trimmedCaption || image) && !isReadingImage && Boolean(user);
 
   async function selectFile(file: File | undefined) {
     if (!file) {
@@ -132,6 +133,11 @@ export function CreatePost() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (!user) {
+      setError("Please log in to create a post.");
+      return;
+    }
+
     if (isReadingImage) {
       return;
     }
@@ -144,17 +150,17 @@ export function CreatePost() {
     const post: Post = {
       id: `local-${Date.now()}`,
       author: {
-        id: currentUser.id,
-        name: currentUser.name,
-        username: currentUser.username,
+        id: user.id,
+        name: user.name,
+        username: user.username,
       },
       caption: trimmedCaption,
       image: image
         ? {
             src: image.previewUrl,
             alt: trimmedCaption
-              ? `Photo shared by ${currentUser.name}: ${trimmedCaption}`
-              : `Photo shared by ${currentUser.name}`,
+              ? `Photo shared by ${user.name}: ${trimmedCaption}`
+              : `Photo shared by ${user.name}`,
             width: image.width,
             height: image.height,
           }
@@ -178,14 +184,14 @@ export function CreatePost() {
     >
       <header className="flex items-center gap-3 border-b border-line px-4 py-4 sm:px-5">
         <span aria-hidden="true">
-          <Avatar name={currentUser.name} size="md" />
+          <Avatar name={user?.name ?? "?"} size="md" />
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-ink">
-            {currentUser.name}
+            {user?.name ?? "Guest"}
           </p>
           <p className="truncate text-xs text-muted">
-            @{currentUser.username}
+            {user ? `@${user.username}` : "Log in to share a post"}
           </p>
         </div>
       </header>
@@ -225,31 +231,19 @@ export function CreatePost() {
               <div className="relative">
                 <Image
                   src={image.previewUrl}
-                  alt="Selected photo preview"
+                  alt="Selected post preview"
                   width={image.width}
                   height={image.height}
-                  sizes="(max-width: 640px) 100vw, 600px"
-                  className="max-h-[420px] w-full object-contain"
+                  unoptimized
+                  className="max-h-[28rem] w-full bg-app object-contain"
                 />
                 <button
                   type="button"
                   onClick={removeImage}
-                  aria-label="Remove selected photo"
-                  className="absolute right-2 top-2 flex size-9 items-center justify-center rounded-full bg-ink/60 text-white backdrop-blur-sm transition-colors hover:bg-ink/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                  aria-label="Remove photo"
+                  className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-ink/70 text-white transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                 >
                   <X className="size-4" aria-hidden="true" />
-                </button>
-              </div>
-              <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-2.5">
-                <p className="truncate text-xs text-muted">
-                  {image.width} × {image.height} px
-                </p>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="rounded-full px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                >
-                  Change photo
                 </button>
               </div>
             </div>
@@ -257,29 +251,28 @@ export function CreatePost() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
+              onDragEnter={() => setDragActive(true)}
+              onDragLeave={() => setDragActive(false)}
               onDragOver={(event) => {
                 event.preventDefault();
                 setDragActive(true);
               }}
-              onDragLeave={() => setDragActive(false)}
               onDrop={handleDrop}
-              aria-describedby="post-photo-hint"
               className={cn(
-                "flex w-full flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                "flex min-h-44 w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-8 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                 dragActive
                   ? "border-primary bg-soft-teal"
-                  : "border-line bg-app hover:border-primary/40 hover:bg-soft-teal/60",
+                  : "border-line bg-app hover:border-primary/40 hover:bg-soft-teal/50",
               )}
             >
-              <span className="flex size-11 items-center justify-center rounded-full bg-card text-primary shadow-sm">
+              <span className="flex size-11 items-center justify-center rounded-full bg-soft-teal text-primary">
                 <ImagePlus className="size-5" aria-hidden="true" />
               </span>
-              <span className="mt-3 text-sm font-medium text-ink">
-                {isReadingImage ? "Reading photo…" : "Add a photo"}
+              <span className="text-sm font-medium text-ink">
+                {isReadingImage ? "Loading image..." : "Add a photo"}
               </span>
-              <span id="post-photo-hint" className="mt-1 text-xs text-muted">
-                Click to browse or drag an image here. PNG, JPG or WebP up to
-                8 MB.
+              <span className="text-xs text-muted">
+                PNG, JPG or WebP, up to 8 MB
               </span>
             </button>
           )}
@@ -287,63 +280,62 @@ export function CreatePost() {
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*"
+            accept="image/png,image/jpeg,image/webp"
             onChange={handleFileChange}
             className="sr-only"
-            tabIndex={-1}
+            aria-label="Choose a photo"
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor="post-location"
-            className="flex items-center gap-1.5 text-sm font-medium text-ink"
+            className="text-sm font-medium text-ink"
           >
-            <MapPin className="size-4 text-muted" aria-hidden="true" />
-            Location
-            <span className="font-normal text-muted">(optional)</span>
+            Location <span className="font-normal text-muted">(optional)</span>
           </label>
-          <input
-            id="post-location"
-            type="text"
-            value={location}
-            onChange={(event) => setLocation(event.target.value)}
-            maxLength={80}
-            placeholder="Add a place"
-            className="h-11 w-full rounded-xl border border-line bg-app px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20"
-          />
+          <div className="relative">
+            <MapPin
+              className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
+            <input
+              id="post-location"
+              type="text"
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+              maxLength={80}
+              placeholder="Add a location"
+              className="h-11 w-full rounded-xl border border-line bg-app py-2 pl-10 pr-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20"
+            />
+          </div>
         </div>
 
         {error ? (
           <p
             role="alert"
-            className="flex items-start gap-2 text-sm font-medium text-ink"
+            className="flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-like"
           >
             <TriangleAlert
-              className="mt-0.5 size-4 shrink-0 text-like"
+              className="mt-0.5 size-4 shrink-0"
               aria-hidden="true"
             />
-            {error}
+            <span>{error}</span>
           </p>
         ) : null}
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-app/60 px-4 py-4 sm:px-5">
-        <p className="text-xs leading-5 text-muted">
-          New posts stay in this browser session and reset on reload.
-        </p>
-        <div className="ml-auto flex items-center gap-2">
-          <Link
-            href="/"
-            className={buttonStyles({ variant: "secondary", size: "sm" })}
-          >
-            Cancel
-          </Link>
-          <Button type="submit" size="sm" disabled={!canShare}>
-            Share post
-          </Button>
-        </div>
-      </footer>
+      <div className="flex items-center justify-end gap-3 border-t border-line px-4 py-4 sm:px-5">
+        <Link
+          href="/profile"
+          className={buttonStyles({ variant: "ghost" })}
+        >
+          Cancel
+        </Link>
+        <Button type="submit" disabled={!canShare}>
+          {isReadingImage ? "Loading..." : "Share"}
+        </Button>
+      </div>
     </form>
   );
 }

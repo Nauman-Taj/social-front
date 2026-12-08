@@ -1,20 +1,25 @@
-"use client";
+﻿"use client";
 
-import { MapPin } from "lucide-react";
+import { MapPin, LogOut } from "lucide-react";
+import { useSession } from "@/components/auth/SessionProvider";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
 import { useFollow } from "@/components/shared/FollowProvider";
-import { currentUser } from "@/data/users";
 import type { User } from "@/types/user";
 
 interface ProfileHeaderProps {
   user: User;
   postsCount: number;
+  isCurrentUser: boolean;
 }
 
-export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
+export function ProfileHeader({
+  user,
+  postsCount,
+  isCurrentUser,
+}: ProfileHeaderProps) {
   const { isFollowing: isFollowingUser, toggleFollow } = useFollow();
-  const isCurrentUser = user.id === currentUser.id;
+  const { logout, isMock } = useSession();
   const following = isFollowingUser(user.username);
 
   const stats = [
@@ -48,7 +53,18 @@ export function ProfileHeader({ user, postsCount }: ProfileHeaderProps) {
               ) : null}
             </div>
 
-            {isCurrentUser ? null : (
+            {isCurrentUser ? (
+              isMock ? null : (
+                <button
+                  type="button"
+                  onClick={() => void logout()}
+                  className="ml-auto inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                >
+                  <LogOut className="size-4" aria-hidden="true" />
+                  Log out
+                </button>
+              )
+            ) : (
               <FollowButton
                 name={user.name}
                 following={following}

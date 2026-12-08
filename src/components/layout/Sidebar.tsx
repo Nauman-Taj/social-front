@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { useSession } from "@/components/auth/SessionProvider";
 import { useSidebar } from "@/components/layout/SidebarProvider";
 import { useNotifications } from "@/components/notifications/NotificationsProvider";
 import { Avatar } from "@/components/shared/Avatar";
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { currentUser } from "@/data/users";
 import { isActiveRoute, sidebarNav } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,7 @@ export function Sidebar() {
   const pathname = usePathname();
   const { unreadCount } = useNotifications();
   const { collapsed, toggle } = useSidebar();
+  const { user, isLoading } = useSession();
 
   return (
     <aside
@@ -107,29 +108,43 @@ export function Sidebar() {
       </nav>
 
       <div className="border-t border-line pt-4">
-        <Link
-          href="/profile"
-          aria-label={collapsed ? `${currentUser.name}, view profile` : undefined}
-          title={collapsed ? `${currentUser.name} — view profile` : undefined}
-          className={cn(
-            "flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-            collapsed && "justify-center",
-          )}
-        >
-          <span aria-hidden="true">
-            <Avatar name={currentUser.name} size="sm" />
-          </span>
-          {collapsed ? null : (
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-medium text-ink">
-                {currentUser.name}
-              </span>
-              <span className="block truncate text-xs text-muted">
-                @{currentUser.username}
-              </span>
+        {user ? (
+          <Link
+            href="/profile"
+            aria-label={collapsed ? `${user.name}, view profile` : undefined}
+            title={collapsed ? `${user.name} — view profile` : undefined}
+            className={cn(
+              "flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+              collapsed && "justify-center",
+            )}
+          >
+            <span aria-hidden="true">
+              <Avatar name={user.name} size="sm" />
             </span>
-          )}
-        </Link>
+            {collapsed ? null : (
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium text-ink">
+                  {user.name}
+                </span>
+                <span className="block truncate text-xs text-muted">
+                  @{user.username}
+                </span>
+              </span>
+            )}
+          </Link>
+        ) : (
+          <Link
+            href="/login"
+            aria-label={collapsed ? "Log in" : undefined}
+            title={collapsed ? "Log in" : undefined}
+            className={cn(
+              "flex h-11 items-center rounded-xl text-sm font-medium text-ink transition-colors hover:bg-app hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+              collapsed ? "justify-center" : "gap-3 px-3",
+            )}
+          >
+            {collapsed ? "In" : isLoading ? "Checking session..." : "Log in"}
+          </Link>
+        )}
       </div>
     </aside>
   );
