@@ -4,7 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -25,6 +24,10 @@ function normalizeUsername(username: string): string {
   return username.trim().toLowerCase();
 }
 
+function followKey(userId: string | undefined, username: string): string {
+  return `${userId ?? "guest"}:${normalizeUsername(username)}`;
+}
+
 /**
  * Follow state shared across the feed, profiles, search results and discovery.
  * API-backed state is reconciled with the authenticated toggle response.
@@ -35,14 +38,10 @@ export function FollowProvider({ children }: { children: ReactNode }) {
   const [following, setFollowing] = useState<Record<string, boolean>>({});
   const pendingKeys = useRef(new Set<string>());
 
-  useEffect(() => {
-    setFollowing({});
-  }, [user?.id]);
-
   const isFollowing = useCallback(
     (username: string, initialFollowing = false) =>
-      following[normalizeUsername(username)] ?? initialFollowing,
-    [following],
+      following[followKey(user?.id, username)] ?? initialFollowing,
+    [following, user?.id],
   );
 
   const toggleFollow = useCallback(
@@ -52,7 +51,8 @@ export function FollowProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      const key = normalizeUsername(username);
+      const usernameKey = normalizeUsername(username);
+      const key = followKey(user.id, usernameKey);
       if (pendingKeys.current.has(key)) return;
       const previous = following[key] ?? initialFollowing;
       const next = !previous;
@@ -65,11 +65,11 @@ export function FollowProvider({ children }: { children: ReactNode }) {
         const result = await apiFetch<{
           following: boolean;
           followerCount: number;
-        }>(`/users/${encodeURIComponent(key)}/follow`, { method: "POST" });
+        }>(`/users/${encodeURIComponent(usernameKey)}/follow`, { method: "POST" });
         setFollowing((current) => ({ ...current, [key]: result.following }));
       } catch (error) {
         setFollowing((current) => ({ ...current, [key]: previous }));
-        console.warn(`[follow] Could not update follow for ${key}.`, error);
+        console.warn(`[follow] Could not update follow for ${usernameKey}.`, error);
         throw error;
       } finally {
         pendingKeys.current.delete(key);

@@ -33,6 +33,8 @@ const NotificationsContext =
   createContext<NotificationsContextValue | null>(null);
 
 const seedPreviews = getNotificationPostPreviews(seedNotifications);
+const emptyNotifications: AppNotification[] = [];
+const emptyPreviews: Record<string, PostPreview> = {};
 
 /**
  * Notification store shared by the navigation badge and notifications page.
@@ -41,19 +43,29 @@ const seedPreviews = getNotificationPostPreviews(seedNotifications);
  */
 export function NotificationsProvider({ children }: { children: ReactNode }) {
   const { user } = useSession();
-  const [notifications, setNotifications] = useState(seedNotifications);
-  const [postPreviews, setPostPreviews] =
-    useState<Record<string, PostPreview>>(seedPreviews);
+  const userId = user?.id;
+  const [notificationState, setNotificationState] = useState<{
+    accountId: string | null;
+    notifications: AppNotification[];
+    postPreviews: Record<string, PostPreview>;
+  }>({
+    accountId: isApiEnabled() ? null : "mock",
+    notifications: seedNotifications,
+    postPreviews: seedPreviews,
+  });
+  const accountId = isApiEnabled() ? userId ?? null : "mock";
+  const notifications =
+    notificationState.accountId === accountId
+      ? notificationState.notifications
+      : emptyNotifications;
+  const postPreviews =
+    notificationState.accountId === accountId
+      ? notificationState.postPreviews
+      : emptyPreviews;
 
   useEffect(() => {
     if (!isApiEnabled()) return;
-    if (!user) {
-      setNotifications([]);
-      setPostPreviews({});
-      return;
-    }
-    setNotifications([]);
-    setPostPreviews({});
+    if (!userId) return;
 
     const controller = new AbortController();
 
@@ -63,8 +75,11 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
           signal: controller.signal,
         });
         if (controller.signal.aborted) return;
-        setNotifications(data.notifications);
-        setPostPreviews(getNotificationPostPreviews(data.notifications));
+        setNotificationState({
+          accountId: userId ?? null,
+          notifications: data.notifications,
+          postPreviews: getNotificationPostPreviews(data.notifications),
+        });
       } catch (error) {
         if (controller.signal.aborted) return;
         console.warn(
@@ -79,45 +94,59 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     return () => {
       controller.abort();
     };
-  }, [user]);
+  }, [userId]);
 
   const markRead = useCallback((id: string) => {
     const previous = notifications;
-    setNotifications((current) =>
-      current.map((notification) =>
-        notification.id === id && !notification.read
-          ? { ...notification, read: true }
-          : notification,
-      ),
-    );
+    setNotificationState((current) => current.accountId !== accountId
+      ? current
+      : {
+          ...current,
+          notifications: current.notifications.map((notification) =>
+            notification.id === id && !notification.read
+              ? { ...notification, read: true }
+              : notification,
+          ),
+        });
 
     if (isApiEnabled() && user) {
       void apiFetch(`/notifications/${encodeURIComponent(id)}/read`, {
         method: "POST",
       }).catch((error) => {
-        setNotifications(previous);
+        setNotificationState((current) =>
+          current.accountId === accountId
+            ? { ...current, notifications: previous }
+            : current,
+        );
         console.warn("[notifications] Could not mark notification as read.", error);
       });
     }
-  }, [notifications, user]);
+  }, [accountId, notifications, user]);
 
   const markAllRead = useCallback(() => {
     const previous = notifications;
-    setNotifications((current) =>
-      current.some((notification) => !notification.read)
-        ? current.map((notification) => ({ ...notification, read: true }))
-        : current,
-    );
+    setNotificationState((current) => current.accountId !== accountId
+      ? current
+      : {
+          ...current,
+          notifications: current.notifications.some((notification) => !notification.read)
+            ? current.notifications.map((notification) => ({ ...notification, read: true }))
+            : current.notifications,
+        });
 
     if (isApiEnabled() && user) {
       void apiFetch("/notifications/read-all", { method: "POST" }).catch(
         (error) => {
-          setNotifications(previous);
+          setNotificationState((current) =>
+            current.accountId === accountId
+              ? { ...current, notifications: previous }
+              : current,
+          );
           console.warn("[notifications] Could not mark all notifications as read.", error);
         },
       );
     }
-  }, [notifications, user]);
+  }, [accountId, notifications, user]);
 
   const unreadCount = notifications.filter(
     (notification) => !notification.read,
