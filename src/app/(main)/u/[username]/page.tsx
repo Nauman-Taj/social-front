@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { Skeleton } from "@/components/shared/Skeleton";
-import { getPostsByAuthor } from "@/lib/posts";
+import { isServerApiEnabled } from "@/lib/api-server";
+import { getPostsByUserForRequest, getUserByUsernameForRequest } from "@/lib/users-server";
 import { allUsers, getUserByUsername } from "@/lib/users";
 
 interface UserProfilePageProps {
@@ -18,6 +20,7 @@ export async function generateMetadata({
   params,
 }: UserProfilePageProps): Promise<Metadata> {
   const { username } = await params;
+  // Metadata uses the local mock dataset so builds don't depend on a running API.
   const user = getUserByUsername(username);
 
   if (!user) {
@@ -41,13 +44,21 @@ export default function UserProfilePage({ params }: UserProfilePageProps) {
 
 async function UserProfile({ params }: UserProfilePageProps) {
   const { username } = await params;
-  const user = getUserByUsername(username);
+
+  // Exclude the API fetch from the cache-components shell prerender when
+  // integration mode is active; otherwise keep the mock/static path.
+  if (isServerApiEnabled()) {
+    await connection();
+  }
+
+  const [user, userPosts] = await Promise.all([
+    getUserByUsernameForRequest(username),
+    getPostsByUserForRequest(username),
+  ]);
 
   if (!user) {
     notFound();
   }
-
-  const userPosts = getPostsByAuthor(user.username);
 
   return <ProfileView user={user} posts={userPosts} />;
 }
