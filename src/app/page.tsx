@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { InfiniteScroll } from "@/components/feed/InfiniteScroll";
 import { Stories } from "@/components/feed/Stories";
-import { getInitialFeedPage } from "@/lib/feed";
+import { getInitialFeedPageForRequest } from "@/lib/feed-server";
 import { FEED_COUNT_COOKIE, parseFeedCount } from "@/lib/feed-session";
 
 export const metadata: Metadata = {
@@ -15,16 +16,24 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function HomePage() {
+  // The feed fetch must run for a real request, not during the cache-components
+  // shell prerender, otherwise the pending fetch is aborted and the page falls
+  // back to mock data.
+  await connection();
+
   const cookieStore = await cookies();
   const loadedCount = parseFeedCount(
     cookieStore.get(FEED_COUNT_COOKIE)?.value,
+  );
+  const initialPage = await getInitialFeedPageForRequest(
+    loadedCount ?? undefined,
   );
 
   return (
     <div className="space-y-5">
       <h1 className="sr-only">Home</h1>
       <Stories />
-      <InfiniteScroll initialPage={getInitialFeedPage(loadedCount ?? undefined)} />
+      <InfiniteScroll initialPage={initialPage} />
     </div>
   );
 }
