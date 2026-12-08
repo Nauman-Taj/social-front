@@ -5,6 +5,7 @@ import { InfiniteScroll } from "@/components/feed/InfiniteScroll";
 import { Stories } from "@/components/feed/Stories";
 import { getInitialFeedPageForRequest } from "@/lib/feed-server";
 import { FEED_COUNT_COOKIE, parseFeedCount } from "@/lib/feed-session";
+import { getStoriesForRequest } from "@/lib/stories-server";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -25,14 +26,15 @@ export default async function HomePage() {
   const loadedCount = parseFeedCount(
     cookieStore.get(FEED_COUNT_COOKIE)?.value,
   );
-  const initialPage = await getInitialFeedPageForRequest(
-    loadedCount ?? undefined,
-  );
+  const [initialPage, stories] = await Promise.all([
+    getInitialFeedPageForRequest(loadedCount ?? undefined),
+    getStoriesForRequest(),
+  ]);
 
   return (
     <div className="space-y-5">
       <h1 className="sr-only">Home</h1>
-      <Stories />
+      <Stories stories={stories} />
       <InfiniteScroll initialPage={initialPage} />
     </div>
   );

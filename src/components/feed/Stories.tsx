@@ -4,15 +4,22 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { StoryViewer } from "@/components/feed/StoryViewer";
-import { stories } from "@/data/stories";
 import { cn } from "@/lib/utils";
-import type { StoryDirection } from "@/types/story";
+import type { Story, StoryDirection } from "@/types/story";
 
-export function Stories() {
+interface StoriesProps {
+  stories: Story[];
+}
+
+export function Stories({ stories }: StoriesProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<StoryDirection>("next");
   const [viewed, setViewed] = useState<Record<string, boolean>>({});
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  if (stories.length === 0) {
+    return null;
+  }
 
   function openStory(index: number) {
     setDirection(activeIndex !== null && index < activeIndex ? "prev" : "next");

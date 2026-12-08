@@ -2,16 +2,49 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SearchForm } from "@/components/shared/SearchForm";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
 import { useFollow } from "@/components/shared/FollowProvider";
-import { suggestedUsers } from "@/data/users";
+import { suggestedUsers as mockSuggestedUsers } from "@/data/users";
 import { trendingTopics } from "@/data/topics";
+import { apiFetch, isApiEnabled } from "@/lib/api";
+import type { User } from "@/types/user";
 
 export function RightSidebar() {
   const pathname = usePathname();
   const { isFollowing, toggleFollow } = useFollow();
+  const [suggestedUsers, setSuggestedUsers] = useState<User[]>(mockSuggestedUsers);
+
+  useEffect(() => {
+    if (!isApiEnabled()) {
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadSuggestions() {
+      try {
+        const data = await apiFetch<{ users: User[] }>("/users/suggestions");
+        if (!cancelled) {
+          setSuggestedUsers(data.users);
+        }
+      } catch (error) {
+        console.warn(
+          "[suggestions] Could not load API suggestions; using local mock data.",
+          error,
+        );
+      }
+    }
+
+    void loadSuggestions();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const viewedUsername = pathname.startsWith("/u/")
     ? pathname.slice(3).toLowerCase()
     : null;
