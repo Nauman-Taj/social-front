@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Search, SearchX } from "lucide-react";
 import { Feed } from "@/components/feed/Feed";
@@ -8,9 +9,8 @@ import { buttonStyles } from "@/components/shared/Button";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { SearchForm } from "@/components/shared/SearchForm";
 import { Skeleton } from "@/components/shared/Skeleton";
-import { posts } from "@/data/posts";
-import { trendingTopics } from "@/data/topics";
-import { allUsers } from "@/lib/users";
+import { isServerApiEnabled } from "@/lib/api-server";
+import { getTopicsForRequest, searchForRequest } from "@/lib/explore-server";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -44,33 +44,20 @@ export default function ExplorePage({ searchParams }: ExplorePageProps) {
 async function ExploreResults({ searchParams }: ExplorePageProps) {
   const params = await searchParams;
   const query = normalizeQuery(params.q);
+
+  if (isServerApiEnabled()) {
+    // Exclude API reads from the cache-components shell prerender.
+    await connection();
+  }
+
+  const [topics, results] = await Promise.all([
+    getTopicsForRequest(),
+    searchForRequest(query),
+  ]);
+
   const normalizedQuery = query.toLowerCase();
-
-  const matches = normalizedQuery
-    ? posts.filter((post) =>
-        [
-          post.caption,
-          post.location ?? "",
-          post.author.name,
-          post.author.username,
-          post.image?.alt ?? "",
-          post.video?.alt ?? "",
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(normalizedQuery),
-      )
-    : [];
-
-  const peopleMatches = normalizedQuery
-    ? allUsers.filter((user) =>
-        [user.name, user.username, user.bio ?? "", user.location ?? ""]
-          .join(" ")
-          .toLowerCase()
-          .includes(normalizedQuery),
-      )
-    : [];
-
+  const peopleMatches = results.users;
+  const matches = results.posts;
   const hasResults = matches.length > 0 || peopleMatches.length > 0;
 
   return (
@@ -87,7 +74,7 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
           Trending topics
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {trendingTopics.map((topic) => {
+          {topics.map((topic) => {
             const active = topic.toLowerCase() === normalizedQuery;
 
             return (
@@ -111,7 +98,7 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
       </section>
 
       <section aria-label="Search results">
-        {normalizedQuery ? (
+        {query ? (
           hasResults ? (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
