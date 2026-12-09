@@ -155,7 +155,7 @@ export function CreatePost() {
       return;
     }
     if (isApiEnabled() && !trimmedCaption) {
-      setError("Add a caption before sharing. The connected API requires one.");
+      setError("Add a caption before sharing.");
       return;
     }
 
