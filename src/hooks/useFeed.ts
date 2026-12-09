@@ -29,6 +29,18 @@ export function useFeed(initialPage: FeedPage) {
     persistFeedCount(items.length);
   }, [items.length]);
 
+  useEffect(() => {
+    function handlePostDeleted(event: Event) {
+      const id = (event as CustomEvent<string>).detail;
+      if (!id) return;
+      seenIdsRef.current.delete(id);
+      setItems((current) => current.filter((post) => post.id !== id));
+      setCursor((current) => current === null ? null : Math.max(0, current - 1));
+    }
+    window.addEventListener("scrollify:post-deleted", handlePostDeleted);
+    return () => window.removeEventListener("scrollify:post-deleted", handlePostDeleted);
+  }, []);
+
   const loadMore = useCallback(async () => {
     if (inFlightRef.current || cursor === null) {
       return;
