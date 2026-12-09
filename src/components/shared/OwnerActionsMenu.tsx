@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 interface OwnerActionsMenuProps {
@@ -44,7 +44,7 @@ export function OwnerActionsMenu({ label, onEdit, onDelete }: OwnerActionsMenuPr
         onClick={() => setOpen((value) => !value)}
         className="flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-app hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
-        <MoreHorizontal className="size-5" aria-hidden="true" />
+        <MoreVertical className="size-5" aria-hidden="true" />
       </button>
       {open ? (
         <div role="menu" aria-label={`${label} options`} className="absolute right-0 top-11 z-30 w-44 overflow-hidden rounded-xl border border-line bg-card p-1.5 shadow-lg">
