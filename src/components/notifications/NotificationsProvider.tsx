@@ -36,13 +36,35 @@ const seedPreviews = getNotificationPostPreviews(seedNotifications);
 const emptyNotifications: AppNotification[] = [];
 const emptyPreviews: Record<string, PostPreview> = {};
 
+function unreadCacheKey(userId: string) {
+  return `scrollify:unread-count:${userId}`;
+}
+
+function readUnreadCache(userId: string): number | null {
+  if (typeof window === "undefined") return null;
+  const value = window.sessionStorage.getItem(unreadCacheKey(userId));
+  if (value === null) return null;
+  const count = Number(value);
+  return Number.isFinite(count) && count >= 0 ? count : null;
+}
+
+function writeUnreadCache(userId: string, count: number | null) {
+  if (typeof window === "undefined") return;
+  const key = unreadCacheKey(userId);
+  if (count === null) {
+    window.sessionStorage.removeItem(key);
+    return;
+  }
+  window.sessionStorage.setItem(key, String(count));
+}
+
 /**
  * Notification store shared by the navigation badge and notifications page.
  * Loads account notifications from the API when configured, otherwise uses
  * the local demo list. Read actions are optimistic and reconciled on failure.
  */
 export function NotificationsProvider({ children }: { children: ReactNode }) {
-  const { user } = useSession();
+  const { user, isLoading } = useSession();
   const userId = user?.id;
   const [notificationState, setNotificationState] = useState<{
     accountId: string | null;
@@ -53,6 +75,7 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     notifications: seedNotifications,
     postPreviews: seedPreviews,
   });
+  const [cachedUnread, setCachedUnread] = useState<number | null>(() => readUnreadCache());
   const accountId = isApiEnabled() ? userId ?? null : "mock";
   const notifications =
     notificationState.accountId === accountId
@@ -65,7 +88,21 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isApiEnabled()) return;
-    if (!userId) return;
+    if (isLoading) return;
+    if (!userId) {
+      // Clear stale badge cache when the signed-in session is gone.
+      writeUnreadCache(null);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync badge cache with signed-out session state
+      setCachedUnread(null);
+      return;
+    }
+    // Keep the cached badge until the fresh notifications response arrives.
+    setCachedUnread((current) => current ?? readUnreadCache());
+  }, [isLoading, userId]);
+
+  useEffect(() => {
+    if (!isApiEnabled() || !userId) return;
+    const uid = userId;
 
     const controller = new AbortController();
 
@@ -76,10 +113,12 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
         });
         if (controller.signal.aborted) return;
         setNotificationState({
-          accountId: userId ?? null,
+          accountId: uid,
           notifications: data.notifications,
           postPreviews: getNotificationPostPreviews(data.notifications),
         });
+        setCachedUnread(data.unread);
+        writeUnreadCache(data.unread);
       } catch (error) {
         if (controller.signal.aborted) return;
         console.warn(
@@ -109,6 +148,13 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
           ),
         });
 
+    const target = previous.find((notification) => notification.id === id);
+    if (userId && target && !target.read) {
+      const nextCount = Math.max(0, (cachedUnread ?? 0) - 1);
+      setCachedUnread(nextCount);
+      writeUnreadCache(nextCount);
+    }
+
     if (isApiEnabled() && user) {
       void apiFetch(`/notifications/${encodeURIComponent(id)}/read`, {
         method: "POST",
@@ -118,10 +164,15 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
             ? { ...current, notifications: previous }
             : current,
         );
+        if (userId) {
+          const previousCount = previous.filter((notification) => !notification.read).length;
+          setCachedUnread(previousCount);
+          writeUnreadCache(previousCount);
+        }
         console.warn("[notifications] Could not mark notification as read.", error);
       });
     }
-  }, [accountId, notifications, user]);
+  }, [accountId, cachedUnread, notifications, user, userId]);
 
   const markAllRead = useCallback(() => {
     const previous = notifications;
@@ -134,6 +185,11 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
             : current.notifications,
         });
 
+    if (userId) {
+      setCachedUnread(0);
+      writeUnreadCache(0);
+    }
+
     if (isApiEnabled() && user) {
       void apiFetch("/notifications/read-all", { method: "POST" }).catch(
         (error) => {
@@ -142,15 +198,22 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
               ? { ...current, notifications: previous }
               : current,
           );
+          if (userId) {
+            const previousCount = previous.filter((notification) => !notification.read).length;
+            setCachedUnread(previousCount);
+            writeUnreadCache(previousCount);
+          }
           console.warn("[notifications] Could not mark all notifications as read.", error);
         },
       );
     }
-  }, [accountId, notifications, user]);
+  }, [accountId, notifications, user, userId]);
 
-  const unreadCount = notifications.filter(
+  const actualUnreadCount = notifications.filter(
     (notification) => !notification.read,
   ).length;
+  const unreadCount =
+    notificationState.accountId === accountId ? actualUnreadCount : (cachedUnread ?? 0);
 
   const value = useMemo(
     () => ({

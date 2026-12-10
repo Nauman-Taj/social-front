@@ -60,23 +60,23 @@ export function ProfileHeader({
             </div>
 
             {isCurrentUser ? (
-              <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+              <div className="ml-auto flex max-w-full shrink-0 flex-nowrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setEditing(true)}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-card px-2.5 text-[13px] font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 sm:gap-2 sm:px-4 sm:text-sm"
                 >
-                  <Pencil className="size-4" aria-hidden="true" />
-                  Edit profile
+                  <Pencil className="size-4 shrink-0" aria-hidden="true" />
+                  <span>Edit profile</span>
                 </button>
                 {isMock ? null : (
                   <button
                     type="button"
                     onClick={() => void logout()}
-                    className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-card px-2.5 text-[13px] font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 sm:gap-2 sm:px-4 sm:text-sm"
                   >
-                    <LogOut className="size-4" aria-hidden="true" />
-                    Log out
+                    <LogOut className="size-4 shrink-0" aria-hidden="true" />
+                    <span>Log out</span>
                   </button>
                 )}
               </div>
