@@ -24,14 +24,28 @@ export function ProfileView({ user, posts, viewerId }: ProfileViewProps) {
   const isCurrentUser = activeViewerId ? user.id === activeViewerId : false;
   const allPosts = isCurrentUser ? [...createdPosts, ...posts] : posts;
 
+  // The session user carries the freshest profile fields after an edit, so
+  // the signed-in profile reflects a save immediately (mock mode never
+  // re-reads the server data on refresh).
+  const displayUser: User =
+    isCurrentUser && sessionUser
+      ? {
+          ...user,
+          name: sessionUser.name,
+          bio: sessionUser.bio,
+          location: sessionUser.location,
+          status: sessionUser.status,
+        }
+      : user;
+
   return (
     <div className="space-y-6">
       <ProfileHeader
-        user={user}
+        user={displayUser}
         postsCount={allPosts.length}
         isCurrentUser={isCurrentUser}
       />
-      <ProfilePosts user={user} posts={allPosts} isCurrentUser={isCurrentUser} />
+      <ProfilePosts user={displayUser} posts={allPosts} isCurrentUser={isCurrentUser} />
     </div>
   );
 }

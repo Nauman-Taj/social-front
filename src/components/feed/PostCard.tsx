@@ -90,6 +90,7 @@ export function PostCard({
   const [postPending, setPostPending] = useState(false);
   const [postError, setPostError] = useState<string | null>(null);
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
+  const [shareCount, setShareCount] = useState(post.shares);
   const [likeError, setLikeError] = useState<string | null>(null);
   const { user } = useSession();
   const { updatePost: updateLocalPost, removePost: removeLocalPost } = useCreatedPosts();
@@ -273,6 +274,25 @@ export function PostCard({
     shareTimer.current = window.setTimeout(() => {
       setShareStatus("idle");
     }, 2200);
+
+    // The link is already copied, so the share count is best effort and
+    // never changes the visible copy feedback.
+    if (!copied || !user) return;
+
+    if (!isApiEnabled() || post.id.startsWith("local-")) {
+      setShareCount((current) => current + 1);
+      return;
+    }
+
+    try {
+      const result = await apiFetch<{ shares: number }>(
+        `/posts/${encodeURIComponent(post.id)}/share`,
+        { method: "POST" },
+      );
+      setShareCount(result.shares);
+    } catch {
+      // Keep the copied state; a failed count increment is not user-visible.
+    }
   }
 
   const isOwnPost = user ? post.author.id === user.id : false;
@@ -358,6 +378,7 @@ export function PostCard({
           commentCount={comments.length}
           commentsOpen={commentsOpen}
           shareStatus={shareStatus}
+          shareCount={shareCount}
           onLike={handleLike}
           onToggleComments={handleToggleComments}
           onShare={handleShare}

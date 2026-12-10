@@ -19,6 +19,7 @@ interface SessionContextValue {
   isLoading: boolean;
   isMock: boolean;
   refresh: () => Promise<void>;
+  updateUser: (user: SessionUser) => void;
   login: (identifier: string, password: string) => Promise<void>;
   register: (input: {
     name: string;
@@ -87,6 +88,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Replaces the session user in place, e.g. after a profile update.
+  const updateUser = useCallback((next: SessionUser) => {
+    setUser(next);
+  }, []);
+
   const login = useCallback(
     async (identifier: string, password: string) => {
       if (!isApiEnabled()) {
@@ -144,8 +150,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [router]);
 
   const value = useMemo(
-    () => ({ user, isLoading, isMock, refresh, login, register, logout }),
-    [user, isLoading, isMock, refresh, login, register, logout],
+    () => ({ user, isLoading, isMock, refresh, updateUser, login, register, logout }),
+    [user, isLoading, isMock, refresh, updateUser, login, register, logout],
   );
 
   return (

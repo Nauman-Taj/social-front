@@ -12,6 +12,7 @@ interface PostActionsProps {
   commentCount: number;
   commentsOpen: boolean;
   shareStatus: ShareStatus;
+  shareCount: number;
   onLike: () => void;
   onToggleComments: () => void;
   onShare: () => void;
@@ -27,6 +28,7 @@ export function PostActions({
   commentCount,
   commentsOpen,
   shareStatus,
+  shareCount,
   onLike,
   onToggleComments,
   onShare,
@@ -82,6 +84,7 @@ export function PostActions({
               ? "Try again"
               : "Share"}
         </span>
+        <span className="tabular-nums">{formatCount(shareCount)}</span>
       </button>
 
       <span className="sr-only" role="status" aria-live="polite">

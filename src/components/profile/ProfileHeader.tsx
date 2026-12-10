@@ -1,7 +1,9 @@
 ﻿"use client";
 
-import { MapPin, LogOut } from "lucide-react";
+import { useState } from "react";
+import { MapPin, LogOut, Pencil } from "lucide-react";
 import { useSession } from "@/components/auth/SessionProvider";
+import { ProfileEditDialog } from "@/components/profile/ProfileEditDialog";
 import { Avatar } from "@/components/shared/Avatar";
 import { FollowButton } from "@/components/shared/FollowButton";
 import { useFollow } from "@/components/shared/FollowProvider";
@@ -20,6 +22,7 @@ export function ProfileHeader({
 }: ProfileHeaderProps) {
   const { isFollowing: isFollowingUser, toggleFollow } = useFollow();
   const { logout, isMock } = useSession();
+  const [editing, setEditing] = useState(false);
   const following = isFollowingUser(user.username, user.isFollowing);
 
   const stats = [
@@ -57,16 +60,26 @@ export function ProfileHeader({
             </div>
 
             {isCurrentUser ? (
-              isMock ? null : (
+              <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => void logout()}
-                  className="ml-auto inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                  onClick={() => setEditing(true)}
+                  className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
                 >
-                  <LogOut className="size-4" aria-hidden="true" />
-                  Log out
+                  <Pencil className="size-4" aria-hidden="true" />
+                  Edit profile
                 </button>
-              )
+                {isMock ? null : (
+                  <button
+                    type="button"
+                    onClick={() => void logout()}
+                    className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-primary/30 hover:bg-soft-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+                  >
+                    <LogOut className="size-4" aria-hidden="true" />
+                    Log out
+                  </button>
+                )}
+              </div>
             ) : (
               <FollowButton
                 name={user.name}
@@ -105,6 +118,10 @@ export function ProfileHeader({
           </div>
         ))}
       </dl>
+
+      {editing ? (
+        <ProfileEditDialog user={user} onClose={() => setEditing(false)} />
+      ) : null}
     </header>
   );
 }
